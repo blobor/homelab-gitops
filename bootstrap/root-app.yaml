@@ -1,4 +1,4 @@
-# Root app-of-apps: one child Application per file in clusters/homelab/.
+# Root app-of-apps: one child Application per file in clusters/springfield/.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: https://github.com/blobor/homelab-gitops.git
     targetRevision: main
-    path: clusters/homelab
+    path: clusters/springfield
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd

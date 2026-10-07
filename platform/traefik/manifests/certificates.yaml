@@ -7,7 +7,7 @@ spec:
   secretName: wildcard-home-tls
   issuerRef:
     kind: ClusterIssuer
-    name: letsencrypt-staging
+    name: letsencrypt-prod
   dnsNames:
     - example.com
     - "*.example.com"
@@ -20,6 +20,6 @@ spec:
   secretName: wildcard-private-tls
   issuerRef:
     kind: ClusterIssuer
-    name: letsencrypt-staging
+    name: letsencrypt-prod
   dnsNames:
     - "*.example.com"

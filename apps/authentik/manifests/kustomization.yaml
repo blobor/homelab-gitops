@@ -5,5 +5,6 @@ resources:
   - database.yaml
   - ingress-public.yaml
   - backup.yaml
+  - blueprint-immich.yaml
 generators:
   - secret-generator.yaml

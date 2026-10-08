@@ -59,7 +59,7 @@ pages:
               - title: Homelab
                 links:
                   - title: Synology DSM
-                    url: https://device.example.ts.net:16990
+                    url: https://device.example.ts.net
                   - title: MikroTik
                     url: http://[LAN address]
                   - title: GitOps repo

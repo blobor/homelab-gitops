@@ -71,6 +71,15 @@ alertmanager:
 grafana:
   testFramework:
     enabled: false
+  grafana.ini:
+    server:
+      root_url: https://grafana.example.com
+  ingress:
+    enabled: true
+    ingressClassName: traefik-internal
+    hosts: [grafana.example.com]
+    tls:
+      - hosts: [grafana.example.com]   # wildcard certificate from the Traefik TLSStore
   admin:
     existingSecret: grafana-admin
     userKey: admin-user

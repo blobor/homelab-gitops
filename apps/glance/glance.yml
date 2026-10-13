@@ -76,6 +76,10 @@ pages:
                 url: https://sync.example.com
                 check-url: http://syncthing-gui.syncthing.svc.cluster.local:8384/rest/noauth/health
                 icon: si:syncthing
+              - title: Ghostfolio
+                url: https://money.example.com
+                check-url: http://ghostfolio.ghostfolio.svc.cluster.local:3333/api/v1/health/liveness
+                icon: si:ghostfolio
               - title: Proxmox
                 url: https://bender.example.com
                 check-url: https://proxmox.tailnet-backends.svc.cluster.local:8006

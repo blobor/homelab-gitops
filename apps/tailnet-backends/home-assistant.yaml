@@ -1,4 +1,4 @@
-# ha.example.com → Traefik internal → Tailscale egress proxy → home-assistant:8123 (tailnet device outside the cluster).
+# ha.example.com (traefik-internal) and ha.example.com (traefik-public) → Tailscale egress proxy → home-assistant:8123 (tailnet device outside the cluster).
 apiVersion: v1
 kind: Service
 metadata:
@@ -18,6 +18,20 @@ metadata:
   name: home-assistant
 spec:
   ingressClassName: traefik-internal
+  tls:
+    - hosts: [ha.example.com]
+  rules:
+    - host: ha.example.com
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: home-assistant, port: {name: web}}}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: home-assistant-public
+spec:
+  ingressClassName: traefik-public
   tls:
     - hosts: [ha.example.com]
   rules:

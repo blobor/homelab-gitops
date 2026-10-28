@@ -23,3 +23,4 @@ spec:
     name: letsencrypt-prod
   dnsNames:
     - "*.example.com"
+    - "*.pve.example.com"       # per-node Proxmox UI; a wildcard covers one label only

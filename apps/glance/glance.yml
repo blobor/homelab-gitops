@@ -119,6 +119,10 @@ pages:
                 url: https://argo.example.com
                 check-url: http://argocd-server.argocd.svc.cluster.local/healthz
                 icon: si:argo
+              - title: Kite
+                url: https://k8s.example.com
+                check-url: http://kite.kite.svc.cluster.local:8080/healthz
+                icon: si:kubernetes
               - title: Authentik
                 url: https://auth.example.com
                 check-url: http://authentik-server.authentik.svc.cluster.local/-/health/live/

@@ -104,6 +104,10 @@ pages:
                 url: https://drive.example.com
                 check-url: http://nextcloud.nextcloud.svc.cluster.local/status.php
                 icon: si:nextcloud
+              - title: Nextcloud Office
+                url: https://office.example.com/healthcheck
+                check-url: http://office.office.svc.cluster.local/healthcheck
+                icon: mdi:file-document-edit
               - title: Bender
                 url: https://bender.pve.example.com
                 check-url: https://proxmox-bender.tailnet-backends.svc.cluster.local:8006

@@ -26,7 +26,9 @@ spec:
           containers:
             - name: recyclarr
               image: ghcr.io/recyclarr/recyclarr:9.0.0
-              args: [sync]
+              args: [recyclarr, sync]
+              env:
+                - {name: RECYCLARR_SERVER_URL, value: ""}
               envFrom:
                 - secretRef: {name: recyclarr}
               securityContext:

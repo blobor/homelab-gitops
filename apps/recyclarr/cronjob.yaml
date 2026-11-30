@@ -25,7 +25,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
           containers:
             - name: recyclarr
-              image: ghcr.io/recyclarr/recyclarr:8.8.1
+              image: ghcr.io/recyclarr/recyclarr:9.0.0
               args: [sync]
               envFrom:
                 - secretRef: {name: recyclarr}

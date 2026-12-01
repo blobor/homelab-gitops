@@ -28,7 +28,7 @@ spec:
               image: python:3.15.2-alpine3.24
               command: [python3, -B, /scripts/cleanup.py]
               env:
-                - {name: DRY_RUN, value: "true"}
+                - {name: DRY_RUN, value: "false"}
                 - {name: RPC_URL, value: http://transmission-web:9091/transmission/rpc}
                 - {name: SCOPE_DIRS, value: "/data/downloads/movies,/data/downloads/tv"}
                 - {name: LAST_SEEDER_EXTRA_DAYS, value: "14"}

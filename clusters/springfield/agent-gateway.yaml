@@ -8,7 +8,7 @@ spec:
   sources:
     - repoURL: ghcr.io/agentgateway/charts
       chart: agentgateway-standalone
-      targetRevision: v1.8.0
+      targetRevision: v1.8.1
       helm:
         releaseName: agent-gateway
         valueFiles:

@@ -16,6 +16,7 @@ $CONFIG = [
     'DocumentServerInternalUrl' => 'http://office.office.svc.cluster.local/',
     'StorageUrl' => 'http://nextcloud.nextcloud.svc.cluster.local/',
     'jwt_secret' => (string) getenv('EUROOFFICE_JWT_SECRET'),
+    'jwt_leeway' => 10,   // seconds: the clocks of two nodes are never equal
   ],
   'memcache.distributed' => '\OC\Memcache\Redis',
   'memcache.locking' => '\OC\Memcache\Redis',

@@ -37,6 +37,16 @@ server:
   controllers:
     main:
       strategy: Recreate
+      pod:
+        labels: {scheduling.lobor.dev/gpu: "true"}
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  topologyKey: kubernetes.io/hostname
+                  namespaceSelector: {}
+                  labelSelector: {matchLabels: {scheduling.lobor.dev/gpu: "true"}}
       containers:
         main:
           env:
@@ -47,7 +57,7 @@ server:
             DB_PASSWORD:
               valueFrom: {secretKeyRef: {name: immich-db-app, key: password}}
           resources:
-            requests: {cpu: 200m, memory: 2Gi}
+            requests: {cpu: 50m, memory: 2Gi}
             limits: {memory: 8Gi, gpu.intel.com/i915: "1"}   # QSV video transcoding
   persistence:
     generated:
@@ -73,6 +83,16 @@ machine-learning:
   controllers:
     main:
       strategy: Recreate
+      pod:
+        labels: {scheduling.lobor.dev/gpu: "true"}
+        affinity:
+          podAntiAffinity:
+            preferredDuringSchedulingIgnoredDuringExecution:
+              - weight: 100
+                podAffinityTerm:
+                  topologyKey: kubernetes.io/hostname
+                  namespaceSelector: {}
+                  labelSelector: {matchLabels: {scheduling.lobor.dev/gpu: "true"}}
       containers:
         main:
           image:
@@ -84,7 +104,7 @@ machine-learning:
                 timeoutSeconds: 5
                 failureThreshold: 6
           resources:
-            requests: {cpu: 100m, memory: 3Gi}
+            requests: {cpu: 50m, memory: 512Mi}
             limits: {memory: 12Gi, gpu.intel.com/i915: "1"}
   persistence:
     cache:

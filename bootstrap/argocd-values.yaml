@@ -11,6 +11,9 @@ server:
       - hosts: [argo.private.home.lobor.dev]   # wildcard certificate from the Traefik TLSStore
 dex:
   enabled: false
+controller:
+  resources:
+    requests: {cpu: 100m, memory: 512Mi}
 configs:
   cm:
     kustomize.buildOptions: "--enable-alpha-plugins --enable-exec"   # required for ksops

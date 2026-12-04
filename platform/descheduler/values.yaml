@@ -42,8 +42,8 @@ deschedulerPolicy:
         - name: LowNodeUtilization
           args:
             useDeviationThresholds: true
-            thresholds: {cpu: 10, memory: 10, pods: 10, gpu.intel.com/i915: 10}
-            targetThresholds: {cpu: 10, memory: 10, pods: 10, gpu.intel.com/i915: 10}
+            thresholds: {cpu: 10, memory: 10, gpu.intel.com/i915: 10}
+            targetThresholds: {cpu: 10, memory: 10, gpu.intel.com/i915: 10}
       plugins:
         balance:
           enabled: [RemoveDuplicates, LowNodeUtilization]

@@ -47,7 +47,7 @@ spec:
             tcpSocket: {port: ui}
             periodSeconds: 15
           resources:
-            requests: {cpu: 100m, memory: 768Mi}
+            requests: {cpu: 50m, memory: 1Gi}   # ≈ p95 of 30 days; the limit covers the peaks
             limits: {memory: 2Gi}
           volumeMounts:
             - {name: config, mountPath: /config}

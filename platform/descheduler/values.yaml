@@ -12,6 +12,7 @@ podSecurityContext:
 
 deschedulerPolicy:
   maxNoOfPodsToEvictPerNode: 5
+  nodeSelector: "!node-role.kubernetes.io/control-plane"   # apps do not run there; it would pull the average down
   profiles:
     - name: failed-pods
       pluginConfig:
@@ -41,8 +42,9 @@ deschedulerPolicy:
         - name: LowNodeUtilization
           args:
             useDeviationThresholds: true
-            thresholds: {cpu: 10, memory: 10, pods: 10}
-            targetThresholds: {cpu: 10, memory: 10, pods: 10}
+            # i915: the shared slots of the iGPU; without it all GPU apps can stay on one node
+            thresholds: {cpu: 10, memory: 10, pods: 10, gpu.intel.com/i915: 10}
+            targetThresholds: {cpu: 10, memory: 10, pods: 10, gpu.intel.com/i915: 10}
       plugins:
         balance:
           enabled: [RemoveDuplicates, LowNodeUtilization]

@@ -10,8 +10,18 @@ spec:
     matchLabels: {app: plex}
   template:
     metadata:
-      labels: {app: plex}
+      labels: {app: plex, scheduling.lobor.dev/gpu: "true"}
     spec:
+      # Soft: the GPU apps share the iGPU of a node, so they prefer different nodes.
+      # With one worker down, all of them still start on the other one.
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                namespaceSelector: {}
+                labelSelector: {matchLabels: {scheduling.lobor.dev/gpu: "true"}}
       hostname: plex                # server name if FriendlyName is unset
       containers:
         - name: plex
@@ -31,7 +41,7 @@ spec:
             initialDelaySeconds: 60
             periodSeconds: 30
           resources:
-            requests: {cpu: "1", memory: 2Gi}
+            requests: {cpu: 50m, memory: 768Mi}   # ≈ p95 of 30 days; the limit covers the peaks
             limits: {memory: 8Gi, gpu.intel.com/i915: "1"}
           volumeMounts:
             - {name: config, mountPath: /config}

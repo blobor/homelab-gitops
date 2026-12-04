@@ -50,7 +50,7 @@ spec:
             preStop:                      # disconnects the editors, and that saves the open documents to Nextcloud
               exec: {command: [/usr/bin/documentserver-prepare4shutdown.sh]}
           resources:
-            requests: {cpu: 200m, memory: 1536Mi, ephemeral-storage: 1Gi}
+            requests: {cpu: 50m, memory: 1280Mi, ephemeral-storage: 1Gi}   # ≈ p95 of 30 days; the limit covers the peaks
             limits: {memory: 4Gi}
           volumeMounts:
             - {name: fonts, mountPath: /var/www/nextcloud-office/Data/custom-fonts, readOnly: true}

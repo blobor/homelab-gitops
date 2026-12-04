@@ -7,6 +7,7 @@ metadata:
     lbipam.cilium.io/ips: 10.20.8.244
 spec:
   type: LoadBalancer
+  externalTrafficPolicy: Local      # the IP moves with the pod; the device subnet stays the source (network policy)
   selector: {app: unifi}
   ports:
     - {name: inform, port: 8080, targetPort: inform, protocol: TCP}

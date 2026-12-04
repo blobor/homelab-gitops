@@ -88,6 +88,8 @@ alertmanager:
 grafana:
   testFramework:
     enabled: false
+  resources:
+    requests: {cpu: 50m, memory: 768Mi}
   grafana.ini:
     server:
       root_url: https://grafana.example.com

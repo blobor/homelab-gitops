@@ -10,8 +10,16 @@ spec:
     matchLabels: {app: ovms}
   template:
     metadata:
-      labels: {app: ovms}
+      labels: {app: ovms, scheduling.example.com/gpu: "true"}
     spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                namespaceSelector: {}
+                labelSelector: {matchLabels: {scheduling.example.com/gpu: "true"}}
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
@@ -46,7 +54,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities: {drop: [ALL]}
           resources:
-            requests: {cpu: "1", memory: 4Gi}
+            requests: {cpu: 50m, memory: 5Gi}
             limits: {memory: 16Gi, gpu.intel.com/i915: "1"}
           volumeMounts:
             - {name: models, mountPath: /models}

@@ -12,8 +12,6 @@ spec:
     metadata:
       labels: {app: ovms, scheduling.lobor.dev/gpu: "true"}
     spec:
-      # Soft: the GPU apps share the iGPU of a node, so they prefer different nodes.
-      # With one worker down, all of them still start on the other one.
       affinity:
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
@@ -56,7 +54,7 @@ spec:
             allowPrivilegeEscalation: false
             capabilities: {drop: [ALL]}
           resources:
-            requests: {cpu: 50m, memory: 5Gi}   # ≈ p95 of 30 days; the limit covers the peaks
+            requests: {cpu: 50m, memory: 5Gi}
             limits: {memory: 16Gi, gpu.intel.com/i915: "1"}
           volumeMounts:
             - {name: models, mountPath: /models}

@@ -13,7 +13,7 @@ dex:
   enabled: false
 controller:
   resources:
-    requests: {cpu: 100m, memory: 512Mi}   # ≈ p95 of 30 days
+    requests: {cpu: 100m, memory: 512Mi}
 configs:
   cm:
     kustomize.buildOptions: "--enable-alpha-plugins --enable-exec"   # required for ksops

@@ -38,8 +38,6 @@ server:
     main:
       strategy: Recreate
       pod:
-        # Soft: the GPU apps share the iGPU of a node, so they prefer different nodes.
-        # With one worker down, all of them still start on the other one.
         labels: {scheduling.lobor.dev/gpu: "true"}
         affinity:
           podAntiAffinity:
@@ -59,7 +57,7 @@ server:
             DB_PASSWORD:
               valueFrom: {secretKeyRef: {name: immich-db-app, key: password}}
           resources:
-            requests: {cpu: 50m, memory: 2Gi}   # ≈ p95 of 30 days; the limit covers the peaks
+            requests: {cpu: 50m, memory: 2Gi}
             limits: {memory: 8Gi, gpu.intel.com/i915: "1"}   # QSV video transcoding
   persistence:
     generated:
@@ -86,8 +84,6 @@ machine-learning:
     main:
       strategy: Recreate
       pod:
-        # Soft: the GPU apps share the iGPU of a node, so they prefer different nodes.
-        # With one worker down, all of them still start on the other one.
         labels: {scheduling.lobor.dev/gpu: "true"}
         affinity:
           podAntiAffinity:
@@ -108,7 +104,7 @@ machine-learning:
                 timeoutSeconds: 5
                 failureThreshold: 6
           resources:
-            requests: {cpu: 50m, memory: 512Mi}  # ≈ p95 of 30 days; model runs reach ~3.5 GiB, the limit covers them
+            requests: {cpu: 50m, memory: 512Mi}
             limits: {memory: 12Gi, gpu.intel.com/i915: "1"}
   persistence:
     cache:

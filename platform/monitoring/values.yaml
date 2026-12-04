@@ -45,6 +45,8 @@ defaultDashboards:
 # Only the Watchdog leaves the cluster (healthchecks.io dead-man switch); every other alert stays in Grafana / vmalert UI.
 alertmanager:
   spec:
+    extraArgs:
+      cluster.reconnect-timeout: 5m
     replicaCount: 2            # gossip: silences and nflog are shared
     affinity:
       podAntiAffinity:

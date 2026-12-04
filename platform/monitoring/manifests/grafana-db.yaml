@@ -3,7 +3,7 @@ kind: Cluster
 metadata:
   name: grafana-db
 spec:
-  instances: 1                    # 2 when lenny is back
+  instances: 2                    # no synchronous: the content comes from Git, losing the last second of writes is fine
   affinity:
     enablePodAntiAffinity: true
     podAntiAffinityType: required

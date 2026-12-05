@@ -94,24 +94,6 @@ config:
                 mcpAuthorization:
                   rules:
                     - 'mcp.tool.name in ["list_calendars", "search_events", "create_event"]'
-                # An event with participants sends invitation mail from the owner's address. So participants are
-                # permitted only from this list. The list holds the SHA-256 of each lowercase address, because this
-                # repo is public: printf '%s' 'name@example.com' | sha256sum
-                # `from` is never permitted. A call without arguments is rejected too, so a CEL error cannot let a call through.
-                mcpGuardrails:
-                  processors:
-                    - kind: expression
-                      methods: {"tools/call": request}
-                      condition: >-
-                        mcp.params.name == 'create_event' && (
-                          !has(mcp.params.arguments) ||
-                          has(mcp.params.arguments.from) ||
-                          (has(mcp.params.arguments.participants) &&
-                           !mcp.params.arguments.participants.all(p,
-                             has(p.email) && sha256.encode(p.email.trim().lowerAscii()) in [
-                               'a310bf0f931ee9d39fd3e377f6514a69e6ef0c54733836cc472b3e042fddf2ed'
-                             ])))
-                      reject: "create_event: this participant is not on the permitted list, or `from` is set (no invitation mail to other addresses)"
               backends:
                 - mcp:
                     targets:

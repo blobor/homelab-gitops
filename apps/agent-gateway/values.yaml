@@ -32,6 +32,10 @@ extraVolumes:
 extraVolumeMounts:
   - {name: backends, mountPath: /secrets, readOnly: true}
 
+# MCP session IDs are encrypted with the entry `key` of this Secret. Without it the IDs are plain text.
+session:
+  secretName: agent-gateway-backends
+
 config:
   frontendPolicies:
     accessLog:
@@ -47,7 +51,7 @@ config:
             apiKey:
               mode: strict
               keys:
-                - keyHash: sha256:6e84265fe165998dee04fc03eabb6d794d02d3841584ccfc851adcf9c30f4b26
+                - keyHash: sha256:1cea4507876e9d27363d53b834e3db2628f8b5f0a22f144d25ad95973ac7aea8
                   metadata: {agent: hermes}
           routes:
             # Each service gets its own path prefix, removed before the backend.
@@ -77,3 +81,44 @@ config:
                     location: {header: {name: authorization, prefix: "Bearer "}}
               backends:
                 - host: ovms.transcription.svc.cluster.local:8000
+            # Fastmail MCP: read the calendars and create events. A Fastmail MCP token always includes mail (no narrower
+            # scope exists), so this allowlist is the only wall before the mail. A tool, prompt or resource that is not
+            # named here does not exist for the agent. No update, delete or RSVP of events.
+            - name: fastmail
+              matches:
+                - path: {pathPrefix: /mcp/fastmail}
+              policies:
+                authorization:
+                  rules:
+                    - require: apiKey.agent == "hermes"
+                mcpAuthorization:
+                  rules:
+                    - 'mcp.tool.name in ["list_calendars", "search_events", "create_event"]'
+                # An event with participants sends invitation mail from the owner's address. So participants are
+                # permitted only from this list. The list holds the SHA-256 of each lowercase address, because this
+                # repo is public: printf '%s' 'name@example.com' | sha256sum
+                # `from` is never permitted. A call without arguments is rejected too, so a CEL error cannot let a call through.
+                mcpGuardrails:
+                  processors:
+                    - kind: expression
+                      methods: {"tools/call": request}
+                      condition: >-
+                        mcp.params.name == 'create_event' && (
+                          !has(mcp.params.arguments) ||
+                          has(mcp.params.arguments.from) ||
+                          (has(mcp.params.arguments.participants) &&
+                           !mcp.params.arguments.participants.all(p,
+                             has(p.email) && sha256.encode(p.email.trim().lowerAscii()) in [
+                               'a310bf0f931ee9d39fd3e377f6514a69e6ef0c54733836cc472b3e042fddf2ed'
+                             ])))
+                      reject: "create_event: this participant is not on the permitted list, or `from` is set (no invitation mail to other addresses)"
+              backends:
+                - mcp:
+                    targets:
+                      - name: fastmail
+                        mcp:
+                          host: https://api.fastmail.com/mcp
+                        policies:
+                          backendAuth:
+                            key:
+                              value: {file: /secrets/fastmail-mcp-token}

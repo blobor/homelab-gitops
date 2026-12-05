@@ -24,9 +24,17 @@ spec:
             k8s-app: kube-dns
       toPorts:
         - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+          # All names stay permitted. The rule sends DNS through the Cilium proxy, which toFQDNs below needs.
+          rules:
+            dns:
+              - matchPattern: "*"
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: transcription
             app: ovms
       toPorts:
         - ports: [{port: "8000", protocol: TCP}]
+    - toFQDNs:
+        - matchName: api.fastmail.com
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}]

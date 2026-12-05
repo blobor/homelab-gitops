@@ -5,6 +5,9 @@ metadata:
 type: Opaque
 data:
     ovms-api-key: ENC[AES256_GCM,data:KKMyXonDxi9fDYu3PaRfiOh2amlKaBONS6xFFMPiF/bGb97MzzgaidmcFY+pcOQn0vzGPmDluxWwRmkKBjso0bdG8eZYYcqdY0BksNdcAO3HKObI1usfBw==,iv:FgRPoknj2wVp4LtGu0kYKX62OC0yOqoJ+WYG4RZ8AEg=,tag:STXpotpZS7NTzdgBXV8gkg==,type:str]
+stringData:
+    fastmail-mcp-token: ENC[AES256_GCM,data:5F+bIfJCOrcZlz2iXpnP+zT4MpaHeRdsJ9sSLQXNOOJcJnsZc5jBnnK6qmbC2A/hWzJ4VBRrX4/d0ao/8kNVLhRvjtpoR2c4akVPPHuRqsxK,iv:54j89MmBoAf/aVUdMNLqy2phX7o3Sf7C7gKsbC6OMzw=,tag:2jIYZsY/zNdjSLADMYir8w==,type:str]
+    key: ENC[AES256_GCM,data:yumkbrYx+l3LpUvcAp871WIzObXYx5FPBP/ortIPFTgyxJXPtrpn9ymKIkOGB3L4Bo6ItMpOSgr5IRHjlTRFaQ==,iv:IrvEkYVO9OnCW5SCjXoExXnoYj1PIq1N5taKg2uKNP0=,tag:XiwCImM1viptG2ioFFkGfw==,type:str]
 sops:
     age:
         - enc: |
@@ -17,6 +20,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-11-06T14:01:42Z"
-    mac: ENC[AES256_GCM,data:+bqOfos8cCrA2eEFLre5XqaFkCz8LfZKwnFJBJUW29D985A4bQtmooN4KFTEPEJ7pvdaY5Q0j9ijrT3whixiBsVG6l9ekGK0y+sgOznl93xkcXGTqT7HIPk1q/bSpdbIOa11ogqTeVO5DjWzvGxo5Y/t24bHGk1c4mFl5MUkfYo=,iv:BIE1mSVGE9IhqIKUl65HBrLWLm/fyI4EihbjZ/WtlLU=,tag:G/ZP08NbljoCI3SCmzPCuQ==,type:str]
+    lastmodified: "2026-12-05T10:41:17Z"
+    mac: ENC[AES256_GCM,data:lLb3NKFeF2tnMc+ZblBuR2U/OvOstAdYwQeUYY5V7eRkqCBhBpesa2ib6KMbeDiHr8fH5i+O9i/7yJigP8omSHXmXKD2DOzQfDPyzLosaTLZNsgNIFba1ur6xb7QV25TtgHjXr8aAaeZEWp5aMvuEgUcw1ZLka+H9X5fPB+jZSw=,iv:ujJTzD+jcd1weHF+FvmMajVXaSbBcOc7W4zVPoF5pRk=,tag:oSgG/GBoxzlgBF53yaF0EA==,type:str]
     version: 3.13.3

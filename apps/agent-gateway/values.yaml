@@ -94,10 +94,6 @@ config:
                 mcpAuthorization:
                   rules:
                     - 'mcp.tool.name in ["list_calendars", "search_events", "create_event"]'
-                # An event with participants sends invitation mail from the owner's address. So participants are
-                # permitted only from this list. The list holds the SHA-256 of each lowercase address, because this
-                # repo is public: printf '%s' 'name@example.com' | sha256sum
-                # `from` is never permitted. A call without arguments is rejected too, so a CEL error cannot let a call through.
               backends:
                 - mcp:
                     targets:

@@ -1,0 +1,102 @@
+# AGENTS.md
+
+Instructions for coding agents that work in this repository. `README.md` is the overview for people.
+
+GitOps configuration for a home Kubernetes cluster: Talos Linux on Proxmox, Argo CD (app-of-apps), Cilium, Traefik.
+
+## This repository is public
+
+Every commit is public and stays in the history. A later commit does not remove a leak.
+
+### Secrets
+
+- Put secret values only in `*.sops.yaml` files (SOPS + age, rules in `.sops.yaml`). A `secret-generator.yaml` (`kind: ksops`) next to the file loads it.
+- Workloads read secrets with `secretKeyRef` or from a mounted file. Do not copy a secret value into a manifest, Helm values, a ConfigMap, a comment, a commit message or PR text.
+- Do not decrypt a secret and do not print a decrypted value unless the owner tells you to. Edit secrets with `sops <file>`. Do not write decrypted copies to disk.
+- `.gitattributes` sets the `sopsdiffer` text conversion. On a machine with the age key, `git diff`, `git show` and `git log -p` print decrypted secrets. Add `--no-textconv` to these commands.
+- Do not weaken the guard rails without the owner's approval: `.gitignore`, `.gitleaks.toml`, `.pre-commit-config.yaml`, `.sops.yaml`.
+
+### Private data
+
+Allowed in plain text:
+
+- node and host names
+- the time zone
+- cluster-internal names and addresses (`*.svc`, pod and service CIDRs)
+
+Not allowed in plain text in any file, comment, commit message or PR text:
+
+- the domain and its subdomains
+- IP addresses of the home network: public addresses, private LAN addresses, the VLAN layout
+- the tailnet name (`*.ts.net`)
+- names of people, email addresses, phone numbers, chat or account IDs
+- location data: coordinates, address, city
+- MAC addresses, serial numbers, hardware IDs
+- absolute paths from a local machine (`/home/<user>/...`)
+- references to private notes, plans or tickets
+
+Older files contain the domain, LAN addresses, the tailnet name and a city. This is known debt, not a pattern. Do not copy these values into new files or new lines.
+
+If a change needs one of the values above (a new Ingress host, an NFS server address), stop and ask the owner. Do not choose a workaround on your own.
+
+A hash is not protection: anyone can test a guessed email address against its hash. Do not commit a hash in place of the value.
+
+### If you find a leak
+
+Stop. Tell the owner what it is and where it is, and do not repeat the value. Do not fix it on your own with a new commit or a history rewrite. The owner decides on rotation and history cleanup.
+
+## Repository map
+
+| Path | Content |
+|---|---|
+| `bootstrap/` | Applied by hand once: Argo CD Helm values and the root Application |
+| `clusters/springfield/` | One Argo CD `Application` per component. Cluster entry point |
+| `platform/<component>/` | Cluster infrastructure (CNI, ingress, certificates, storage, monitoring) |
+| `apps/<app>/` | User workloads |
+| `talos/` | Talos machine config patches, encrypted machine secrets, `gen-configs.sh` |
+| `renovate.json5` | Dependency update rules |
+
+## How a component is wired
+
+Each file in `clusters/springfield/` uses one of three patterns:
+
+1. **Kustomize directory.** `source.path: apps/<app>`. Example: `apps/paperless`.
+2. **Upstream Helm chart with values from this repository.** Sources: the chart, this repository as `ref: values` with `$values/<dir>/values.yaml`, and optionally `<dir>/manifests` for extra resources. Example: `apps/authentik`.
+3. **Upstream Helm chart without a values file.** Settings, if any, are in the Application. Example: `clusters/springfield/cloudnative-pg.yaml`.
+
+Chart versions are pinned in `targetRevision` in `clusters/springfield/`.
+
+## Conventions
+
+- **Namespace:** one per app, with the name of the app. Set it in the Application and in `kustomization.yaml`.
+- **Files:** name a file after its content: `deployment.yaml`, `service.yaml`, `storage.yaml`, `database.yaml`, `networkpolicy.yaml`, `backup.yaml`, `<app>.sops.yaml`, `secret-generator.yaml`.
+- **Labels:** `app: <name>` on workloads and in selectors.
+- **Images:** pin a tag. Do not use `latest`. For an image in Helm values, put a `# renovate: datasource=... depName=...` comment on the line above.
+- **Database:** CloudNativePG `Cluster` named `<app>-db`. The app reads credentials from the `<app>-db-app` Secret and connects to `<app>-db-rw`.
+- **Network policy:** `CiliumNetworkPolicy`, one per workload. A new app gets its policies in its first commit.
+- **Ingress, internal:** `Ingress` with `ingressClassName: traefik-internal` and host `<name>.private.<domain>`.
+- **Ingress, public:** Traefik `IngressRoute` with `ingressClassName: traefik-public` and host `<name>.<domain>`. An app is public only when the owner asks for it.
+- **SSO:** Authentik blueprint `apps/authentik/manifests/blueprint-<app>.yaml`, listed in `apps/authentik/values.yaml`. The client secret comes from the Authentik SOPS Secret.
+- **Least privilege:** give a new workload only the access it needs: network policy, SSO group, no extra mounts or permissions.
+
+Copy the structure of the nearest existing app, but not its private values (see "Private data"). Do not introduce a new pattern without the owner's approval.
+
+## Comments
+
+Write comments in English. The default is no comment. Add one only for a line that looks wrong or surprising when read alone. The reason for a change goes into the commit message.
+
+## Check a change
+
+- `pre-commit run --all-files` runs gitleaks and the SOPS encryption check. Run `pre-commit install` once per clone.
+- Argo CD builds kustomize directories with `--enable-alpha-plugins --enable-exec` (KSOPS). A local build with these options needs the age key and prints decrypted Secrets. Ask the owner first and do not print the output.
+- There is no CI. The local checks are the only automatic guard.
+
+## Git and pull requests
+
+- Conventional Commits: `type(scope): summary` in lower case. The scope is the component name.
+- Work on a branch `type/topic` and open a pull request to `main`. Merge with squash.
+- Show the owner the commit message and the list of files, and wait for approval before each commit.
+- One concern per pull request. Extras go into separate commits.
+- Do not add tool or AI attribution to commits, pull requests or comments.
+- Renovate owns version updates. Do not change a version by hand unless the owner asks.
+- Changes reach the cluster only through Git. Argo CD syncs `main` with prune and self-heal. Do not apply or edit live objects.

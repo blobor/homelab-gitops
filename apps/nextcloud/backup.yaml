@@ -64,7 +64,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
           initContainers:
             - name: dump
-              image: ghcr.io/cloudnative-pg/postgresql:18.7-202611300810-standard-trixie
+              image: ghcr.io/cloudnative-pg/postgresql:18.7-202612070809-standard-trixie
               command: [sh, -c, 'pg_dump -Fc -f /work/nextcloud.dump && pg_restore --list /work/nextcloud.dump >/dev/null']
               env:
                 - {name: PGHOST, value: nextcloud-db-rw}

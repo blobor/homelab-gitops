@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: crowdsec-whitelist
+    namespace: crowdsec
+type: Opaque
+stringData:
+    home-whitelist.yaml: ENC[AES256_GCM,data:36aKPrRh8yj4p/ex+KoGw6a0zO5egfm2XwAiskjQ78Y8l3hzWCOqHZaHDhquWnvVz8YKKOqkCGiVUAiV1QU+jTx2HWhYqwPLTNcrWZ3fApSTdkGwP2btGHLjUZHObqr/VTcuGX/w5dlchWo/3FMLxg8tukMqocAf,iv:eJ5bByVEe7y/uS2LKeT/WkTaf3whsIlpEk0fL05kF6E=,tag:LecSwp8QzBoEHaD+cpDScQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA5dkZvanBIcVUzOENGTDNi
+            akhGcDRhdkxNN3Nick5MT2dQQk5lQ3BIRHpNCmNKeC9YRkRhMVk1VnhLR3hSWm1v
+            NzJnWFRZQWZYY2pEZXVHbzNuSWZWVkEKLS0tIHkzSmZzVzVwV3Y2eUVHYUx3UGUx
+            bGJ4ajJLTFgwWkxtcElYOUhVdmJ5YzQKI7TQbQrcpT3F3tkgZS99L4FPSh6hcFI8
+            GZtFWtOrqAwjkHhfReSVmzurN3hifRWUrXKldLzxgaQOFDqgWDUsoA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-07T14:02:55Z"
+    mac: ENC[AES256_GCM,data:06929O8DS24tnAgCwiW5Txj5IyRNaa1F71z7RSAnmahfNlIwm4qyROtpniRxvKcMT3n3UyK82MNNJOSF+ocTrAeXqkfbj6oL6nA/93pUq1swTT+HI4ayBeK+H2ul1kWP11xKWJLOruxLVBvEfCGwvEdh3/XqMupXjnfEMw7b0Go=,iv:VhNlug5T2ibq8ALWhRhoRmvkm5M7bfUIHm0u/xbTDzk=,tag:dZz3dGK1GE/VKX55x4nteQ==,type:str]
+    version: 3.13.3

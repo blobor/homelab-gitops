@@ -19,6 +19,14 @@ agent:
   env:
     - name: COLLECTIONS
       value: crowdsecurity/traefik crowdsecurity/http-cve crowdsecurity/base-http-scenarios
+  extraVolumes:
+    - name: whitelist
+      secret: {secretName: crowdsec-whitelist}
+  extraVolumeMounts:
+    - name: whitelist
+      mountPath: /etc/crowdsec/parsers/s02-enrich/home-whitelist.yaml
+      subPath: home-whitelist.yaml
+      readOnly: true
   resources:
     requests: {cpu: 100m, memory: 128Mi}
     limits: {memory: 256Mi}
@@ -78,12 +86,3 @@ config:
           # Removes records of old agent pods. A record that has alerts stays, so this does not
           # fix "user already exist" after a node reboot; the descheduler recreates that pod.
           login_password: 30m
-  parsers:
-    s02-enrich:
-      home-whitelist.yaml: |
-        name: homelab/home-whitelist
-        description: "Home WAN address"
-        whitelist:
-          reason: "home WAN"
-          ip:
-            - "203.0.113.1"

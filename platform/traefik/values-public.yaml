@@ -1,4 +1,4 @@
-# Public entry point: Cloudflare → MikroTik dst-nat 443 → LB 10.20.8.240. Serves only IngressClass traefik-public.
+# Public entry point: Cloudflare → MikroTik dst-nat 443 → this LoadBalancer. Serves only IngressClass traefik-public.
 fullnameOverride: traefik-public
 
 ingressClass:

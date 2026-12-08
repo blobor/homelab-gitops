@@ -1,4 +1,4 @@
-# Devices report to http://[LAN address]:8080/inform; STUN on 3478/udp.
+# Devices report to http://<LoadBalancer IP>:8080/inform; STUN on 3478/udp.
 apiVersion: v1
 kind: Service
 metadata:

@@ -1,4 +1,4 @@
-# Internal entry point: LAN + tailnet, LB 10.20.8.241. Serves only IngressClass traefik-internal.
+# Internal entry point: LAN + tailnet. Serves only IngressClass traefik-internal.
 fullnameOverride: traefik-internal
 
 ingressClass:

@@ -20,7 +20,7 @@ securityContext:
 operator:
   replicas: 1                       # one schedulable node (control plane is tainted)
 l2announcements:
-  enabled: true                     # LoadBalancer IPs [LAN address]–.254 announced via ARP (lb-ipam.yaml)
+  enabled: true                     # LoadBalancer IPs announced via ARP (lb-ipam.yaml)
 k8sClientRateLimit:                 # L2 announcements use leases — raise the API client limits a bit
   qps: 20
   burst: 40

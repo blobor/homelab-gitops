@@ -1,0 +1,93 @@
+apiVersion: v1
+kind: Service
+metadata:
+    name: home-assistant
+    annotations:
+        tailscale.com/tailnet-fqdn: ENC[AES256_GCM,data:AgkuP4d0cC0MwRZz85zDZ6rb/0YKv/e/c9Ed1A==,iv:pm/Kx9AnsO4q8qnMEgr4Oys4VxJYwmQ4HjDzjKpkEw8=,tag:JU6XhpM1kOYAAcEXKw4cnQ==,type:str]
+        tailscale.com/tags: tag:springfield-egress
+spec:
+    type: ExternalName
+    externalName: placeholder # rewritten by the Tailscale operator to its egress proxy
+    ports:
+        - name: web
+          port: 8123
+          protocol: TCP
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBreHl3VmpSZHVNNGtZRmg1
+            WVhHNFZaWmhkd2krVmdPc0N5cUF2dnZFVndnCkFqUklzRTg1MjBWSWJReDI5WEpV
+            Qy9IelJjZnJORWIrME10TnQ2S2lnWUUKLS0tIHc1SS9oMTcvOHVqR1l6bVNUNnJa
+            dDVIWWsyRXN2N0lBMVc3Sk15ZmVRQ3cKYPoodkfxhW/vs/ATzrkz2BG5VntWqyNm
+            qDh2d4zAkXASpwUt3Jic765IEDkeTb6HE/XXWb/7r6Nv6nYI/qGmVg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^tailscale\.com/tailnet-fqdn$
+    lastmodified: "2026-12-08T07:46:00Z"
+    mac: ENC[AES256_GCM,data:aScA0kYi67hTUdMr1M7PdBq2S5s2sTJHVqFc2Po7KeQfpVAy3VEXQxxtxPRnGb5Wd+xA8YAAEB1QeqrpQYPPRUyKPf3X/qs2If8lZday05nEpsyPJL9IPY119iaifU99J297ZFZzWXU4j54pWF43btB1oMI+oaWyOksMDjWCyDI=,iv:79PVMKvyLQcS8yybWRxfj4Ciu19skWjT+CNcviKzELs=,tag:t2LF9vPZsCXGd2IeEJgvXg==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1
+kind: Service
+metadata:
+    name: proxmox-bender
+    annotations:
+        tailscale.com/tailnet-fqdn: ENC[AES256_GCM,data:Nmp7bpgfHRQKhFnNUe07QcFr2fE38i14H2qWjQ==,iv:Fb4SC08fht5BB6qMBnQYt3knGVqxqMwX4Ok3SC1HMjE=,tag:2aciRuPnKuw/90xXO0ILJA==,type:str]
+        tailscale.com/tags: tag:springfield-egress
+        traefik.ingress.kubernetes.io/service.serversscheme: https
+        traefik.ingress.kubernetes.io/service.serverstransport: tailnet-backends-proxmox-insecure@kubernetescrd
+spec:
+    type: ExternalName
+    externalName: placeholder # rewritten by the Tailscale operator to its egress proxy
+    ports:
+        - name: web
+          port: 8006
+          protocol: TCP
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBreHl3VmpSZHVNNGtZRmg1
+            WVhHNFZaWmhkd2krVmdPc0N5cUF2dnZFVndnCkFqUklzRTg1MjBWSWJReDI5WEpV
+            Qy9IelJjZnJORWIrME10TnQ2S2lnWUUKLS0tIHc1SS9oMTcvOHVqR1l6bVNUNnJa
+            dDVIWWsyRXN2N0lBMVc3Sk15ZmVRQ3cKYPoodkfxhW/vs/ATzrkz2BG5VntWqyNm
+            qDh2d4zAkXASpwUt3Jic765IEDkeTb6HE/XXWb/7r6Nv6nYI/qGmVg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^tailscale\.com/tailnet-fqdn$
+    lastmodified: "2026-12-08T07:46:00Z"
+    mac: ENC[AES256_GCM,data:aScA0kYi67hTUdMr1M7PdBq2S5s2sTJHVqFc2Po7KeQfpVAy3VEXQxxtxPRnGb5Wd+xA8YAAEB1QeqrpQYPPRUyKPf3X/qs2If8lZday05nEpsyPJL9IPY119iaifU99J297ZFZzWXU4j54pWF43btB1oMI+oaWyOksMDjWCyDI=,iv:79PVMKvyLQcS8yybWRxfj4Ciu19skWjT+CNcviKzELs=,tag:t2LF9vPZsCXGd2IeEJgvXg==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1
+kind: Service
+metadata:
+    name: proxmox-zoidberg
+    annotations:
+        tailscale.com/tailnet-fqdn: ENC[AES256_GCM,data:1Ff1X1Zt45X83na8HvAFoJ7/z68LmtuQcE0WDc2Z,iv:QsJgRrPD9BSxx7FsvM+ycLiK8Ak2jdd9N/xmpNjEnH8=,tag:ywPd28MouaCVQzPw8IjNYw==,type:str]
+        tailscale.com/tags: tag:springfield-egress
+        traefik.ingress.kubernetes.io/service.serversscheme: https
+        traefik.ingress.kubernetes.io/service.serverstransport: tailnet-backends-proxmox-insecure@kubernetescrd
+spec:
+    type: ExternalName
+    externalName: placeholder # rewritten by the Tailscale operator to its egress proxy
+    ports:
+        - name: web
+          port: 8006
+          protocol: TCP
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBreHl3VmpSZHVNNGtZRmg1
+            WVhHNFZaWmhkd2krVmdPc0N5cUF2dnZFVndnCkFqUklzRTg1MjBWSWJReDI5WEpV
+            Qy9IelJjZnJORWIrME10TnQ2S2lnWUUKLS0tIHc1SS9oMTcvOHVqR1l6bVNUNnJa
+            dDVIWWsyRXN2N0lBMVc3Sk15ZmVRQ3cKYPoodkfxhW/vs/ATzrkz2BG5VntWqyNm
+            qDh2d4zAkXASpwUt3Jic765IEDkeTb6HE/XXWb/7r6Nv6nYI/qGmVg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^tailscale\.com/tailnet-fqdn$
+    lastmodified: "2026-12-08T07:46:00Z"
+    mac: ENC[AES256_GCM,data:aScA0kYi67hTUdMr1M7PdBq2S5s2sTJHVqFc2Po7KeQfpVAy3VEXQxxtxPRnGb5Wd+xA8YAAEB1QeqrpQYPPRUyKPf3X/qs2If8lZday05nEpsyPJL9IPY119iaifU99J297ZFZzWXU4j54pWF43btB1oMI+oaWyOksMDjWCyDI=,iv:79PVMKvyLQcS8yybWRxfj4Ciu19skWjT+CNcviKzELs=,tag:t2LF9vPZsCXGd2IeEJgvXg==,type:str]
+    version: 3.13.3

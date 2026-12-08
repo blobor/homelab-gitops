@@ -4,3 +4,5 @@ namespace: tailnet-backends
 resources:
   - home-assistant.yaml
   - proxmox.yaml
+generators:
+  - secret-generator.yaml

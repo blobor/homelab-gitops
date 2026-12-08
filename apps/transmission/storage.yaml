@@ -1,22 +1,3 @@
-# Share "bucket" on Loki; downloads go to bucket/downloads.
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: transmission-bucket
-spec:
-  capacity:
-    storage: 1Ti
-  accessModes: [ReadWriteMany]
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
-  mountOptions: [nfsvers=4.1, hard, noatime]
-  nfs:
-    server: [LAN address]
-    path: /volume1/bucket
-  claimRef:
-    namespace: transmission
-    name: bucket
----
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -28,26 +9,6 @@ spec:
   resources:
     requests:
       storage: 1Ti
----
-# Share "media" on Loki. Sonarr and Radarr download to media/downloads: the same
-# filesystem as the libraries, so an import is a hardlink and not a copy.
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: transmission-media
-spec:
-  capacity:
-    storage: 1Ti
-  accessModes: [ReadWriteMany]
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
-  mountOptions: [nfsvers=4.1, hard, noatime]
-  nfs:
-    server: [LAN address]
-    path: /volume1/media
-  claimRef:
-    namespace: transmission
-    name: media
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

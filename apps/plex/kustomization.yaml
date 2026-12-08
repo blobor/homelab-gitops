@@ -8,3 +8,5 @@ resources:
   - service.yaml
   - backup.yaml
   - networkpolicy.yaml
+generators:
+  - secret-generator.yaml

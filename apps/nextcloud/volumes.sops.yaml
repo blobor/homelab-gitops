@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+    name: k8s-backups-nextcloud
+spec:
+    capacity:
+        storage: 20Gi
+    accessModes:
+        - ReadWriteOnce
+    persistentVolumeReclaimPolicy: Retain
+    storageClassName: ""
+    mountOptions:
+        - nfsvers=4.1
+        - hard
+        - noatime
+    nfs:
+        server: ENC[AES256_GCM,data:AGBvEgtoPHSJKyJm,iv:l220DGRv0MUQlEeoHPkEFWzsBxEMm45jSqCzLhkmKP4=,tag:ok0/BXYynuGiwrL5NeE2HA==,type:str]
+        path: /volume1/k8s-backups
+    claimRef:
+        namespace: nextcloud
+        name: k8s-backups
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxRTUvcGhBQlIxMDF3T3JW
+            NjJsQmNyTUlPUVVIN3ZPUWtlWVE3SWFQWlJNCjc5R2ttcWFJaTJHMkxscHVWU2lQ
+            QkxNOVlGS2Y4dWF6aUp4TXdocmZCbkUKLS0tIE1PMHB3WElJN1F6VFUrOU1QeGcy
+            bWYrOFJkR3Fhb0pycW5MQzBXbDhtSlEKm7fZQfVEEiQGTTcHZ3xO4FUk9yasJ8sH
+            hSTffgRqT74+vYAS0u6Znbr+gyEV6Wdnfipv28PwMvphidQMv0smNw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^server$
+    lastmodified: "2026-12-08T09:03:27Z"
+    mac: ENC[AES256_GCM,data:l8aM4p6i+E6bttf2IuXY5xJryqAMhdas4/FnDeFAU4QDgmDrtjpe+vnxxqoCIm7MXiarB1RTDvxqH9KJh4HS02saCHmNpUoZ4vvMGOszS8h4PpJ8XGbBUbVkdCpqLYf8zuq8zz8xONBwa0Idgb9rdkk27ExD0Z8GfwOy1aQ05BE=,iv:BM5iy+x984ETSqNWt2MKc5CjX755XA+o7mkuCMUVFYc=,tag:3cV2xnDBJshzRfWhufRahw==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+    name: nextcloud-data
+spec:
+    capacity:
+        storage: 100Gi
+    accessModes:
+        - ReadWriteMany
+    persistentVolumeReclaimPolicy: Retain
+    storageClassName: ""
+    mountOptions:
+        - nfsvers=4.1
+        - hard
+        - noatime
+    nfs:
+        server: ENC[AES256_GCM,data:p/hTgTpKKMfgQOCR,iv:bDhFj3ewalDFNWwxgBx56jCxFeJJhvt+8iI6WSkPbco=,tag:vkoRt1KSeDCnn7rU2sHWxQ==,type:str]
+        path: /volume1/nextcloud
+    claimRef:
+        namespace: nextcloud
+        name: nextcloud-data
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBxRTUvcGhBQlIxMDF3T3JW
+            NjJsQmNyTUlPUVVIN3ZPUWtlWVE3SWFQWlJNCjc5R2ttcWFJaTJHMkxscHVWU2lQ
+            QkxNOVlGS2Y4dWF6aUp4TXdocmZCbkUKLS0tIE1PMHB3WElJN1F6VFUrOU1QeGcy
+            bWYrOFJkR3Fhb0pycW5MQzBXbDhtSlEKm7fZQfVEEiQGTTcHZ3xO4FUk9yasJ8sH
+            hSTffgRqT74+vYAS0u6Znbr+gyEV6Wdnfipv28PwMvphidQMv0smNw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^server$
+    lastmodified: "2026-12-08T09:03:27Z"
+    mac: ENC[AES256_GCM,data:l8aM4p6i+E6bttf2IuXY5xJryqAMhdas4/FnDeFAU4QDgmDrtjpe+vnxxqoCIm7MXiarB1RTDvxqH9KJh4HS02saCHmNpUoZ4vvMGOszS8h4PpJ8XGbBUbVkdCpqLYf8zuq8zz8xONBwa0Idgb9rdkk27ExD0Z8GfwOy1aQ05BE=,iv:BM5iy+x984ETSqNWt2MKc5CjX755XA+o7mkuCMUVFYc=,tag:3cV2xnDBJshzRfWhufRahw==,type:str]
+    version: 3.13.3

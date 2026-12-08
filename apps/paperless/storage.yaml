@@ -1,22 +1,4 @@
 apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: paperless-library
-spec:
-  capacity:
-    storage: 100Gi
-  accessModes: [ReadWriteMany]
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: ""
-  mountOptions: [nfsvers=4.1, hard, noatime]
-  nfs:
-    server: [LAN address]
-    path: /volume1/paperless
-  claimRef:
-    namespace: paperless
-    name: paperless-library
----
-apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: paperless-library

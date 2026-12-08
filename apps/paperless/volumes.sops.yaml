@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+    name: k8s-backups-paperless
+spec:
+    capacity:
+        storage: 20Gi
+    accessModes:
+        - ReadWriteOnce
+    persistentVolumeReclaimPolicy: Retain
+    storageClassName: ""
+    mountOptions:
+        - nfsvers=4.1
+        - hard
+        - noatime
+    nfs:
+        server: ENC[AES256_GCM,data:+TX6ChaZAqtIewus,iv:vXRWKGvZ+qPOSW4LQbqMtDY2tv9WJmQsSZWfCvjy9V4=,tag:F9lJDgOz0Q6FMOx3VxTIVA==,type:str]
+        path: /volume1/k8s-backups
+    claimRef:
+        namespace: paperless
+        name: k8s-backups
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBvUDJXcDZlTmt4RlZ6dnNr
+            VmtjRmtPRGYrbGhRSVZicktDRlhKUEFHK2hRClNXMVF4blJIMExOL1h1Ty92NWVq
+            ZG9zM05tV1ZlRWdLMEhHQVg0RFg4QTQKLS0tIHJNdTRtMmZ0bXpYOE5LcURmakNN
+            K1NNdlZZMy96OU8zd0J5ZUJuM0JRT0kKXGuaYqg+OuxTurfDfMo7T53bzEGaAP81
+            3YrxR7L1OqJQxIyvTNa+tQ9djvlvwVl7t80QRS73gioBU1JNd4JGBg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^server$
+    lastmodified: "2026-12-08T09:03:27Z"
+    mac: ENC[AES256_GCM,data:jD6bOn1tOTe4BShDsenvbe0nCylNg1qmP33li9MCGnC8j1mRsqVWZRl1n0YJ+gXDSVxnsd3OyXrWj+Blom8ZAXvGtILgAumGWPxAZYen+xmuCX+xUqiPgauGydpn8RlLmKBBOtvtxbDMQc/ry0Mqnjwyz9DCe05ChDm6kBLlrmE=,iv:aumeDS/LvNKAF0jqlf2qNPAh8r2+xYzW9+ddNf4mmkA=,tag:1lb8oZZjv+r7Wxd50/UxeQ==,type:str]
+    version: 3.13.3
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+    name: paperless-library
+spec:
+    capacity:
+        storage: 100Gi
+    accessModes:
+        - ReadWriteMany
+    persistentVolumeReclaimPolicy: Retain
+    storageClassName: ""
+    mountOptions:
+        - nfsvers=4.1
+        - hard
+        - noatime
+    nfs:
+        server: ENC[AES256_GCM,data:FdDP1dy+d9q4kF6y,iv:B8i6tuuzEnSehjN6PLaX34BJQS0jthJsrfcQzqBTIxw=,tag:UfWZsYHEOvtn/4jErhTsaw==,type:str]
+        path: /volume1/paperless
+    claimRef:
+        namespace: paperless
+        name: paperless-library
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBvUDJXcDZlTmt4RlZ6dnNr
+            VmtjRmtPRGYrbGhRSVZicktDRlhKUEFHK2hRClNXMVF4blJIMExOL1h1Ty92NWVq
+            ZG9zM05tV1ZlRWdLMEhHQVg0RFg4QTQKLS0tIHJNdTRtMmZ0bXpYOE5LcURmakNN
+            K1NNdlZZMy96OU8zd0J5ZUJuM0JRT0kKXGuaYqg+OuxTurfDfMo7T53bzEGaAP81
+            3YrxR7L1OqJQxIyvTNa+tQ9djvlvwVl7t80QRS73gioBU1JNd4JGBg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^server$
+    lastmodified: "2026-12-08T09:03:27Z"
+    mac: ENC[AES256_GCM,data:jD6bOn1tOTe4BShDsenvbe0nCylNg1qmP33li9MCGnC8j1mRsqVWZRl1n0YJ+gXDSVxnsd3OyXrWj+Blom8ZAXvGtILgAumGWPxAZYen+xmuCX+xUqiPgauGydpn8RlLmKBBOtvtxbDMQc/ry0Mqnjwyz9DCe05ChDm6kBLlrmE=,iv:aumeDS/LvNKAF0jqlf2qNPAh8r2+xYzW9+ddNf4mmkA=,tag:1lb8oZZjv+r7Wxd50/UxeQ==,type:str]
+    version: 3.13.3

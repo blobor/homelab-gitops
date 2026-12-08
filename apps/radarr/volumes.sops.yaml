@@ -1,0 +1,75 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+    name: k8s-backups-radarr
+spec:
+    capacity:
+        storage: 20Gi
+    accessModes:
+        - ReadWriteOnce
+    persistentVolumeReclaimPolicy: Retain
+    storageClassName: ""
+    mountOptions:
+        - nfsvers=4.1
+        - hard
+        - noatime
+    nfs:
+        server: ENC[AES256_GCM,data:FU1kz09rhZAYFrH4,iv:nl/LZtXOL9QUS0TsJ/QTuzGMAVcRdVnI1usxoaqPFA0=,tag:UzTmcQbd0FNmDNKYY0iYOg==,type:str]
+        path: /volume1/k8s-backups
+    claimRef:
+        namespace: radarr
+        name: k8s-backups
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA4aTVqa1BjQTQ3bTZzZUpq
+            VHVCQmtrM3dHVzgrS2pBbWtpQUhXNlVaOTBNCnNxdHNPRzlmNUNzKytZSGYxcitY
+            eHVHSHhRZEVFY0VpZndyTDIzd1I0ZVUKLS0tIER0M241Smk2YTZpMk9BSjZSeGdC
+            aUUzREc5Zi82ZlM5L05Ld21LTWV4R28KyZqs3CwO8zsKfQFvx2A6jIhIxmvYLfEY
+            QHs0h/FT3zMFEfm1vdoaummcdkZ21agdEiTDXsXrs75xCpfgyyuMuQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^server$
+    lastmodified: "2026-12-08T09:03:27Z"
+    mac: ENC[AES256_GCM,data:ll4R+xQYUF8Y6D4hDqImcYQ0MfNTkG5UD3skj8M5h/lu0ep6MA8aYjTZ4f+h5AULPEuGtcVstso5x7d4jHz+iz/F3sPRU4CdO4NuyYCQzlxDIABnaOleNzCTw+E8+P8/a/P3tFaBzUofmrTfPHAgnKjulWHqrp/7QLNyY/f6LoM=,iv:WRoW6IJ6746SjV4Xz4wD5JyrVcCMwfgO8Evq1f1FDRI=,tag:fcd0Nw1PgYBrcUa2IHRRPw==,type:str]
+    version: 3.13.3
+---
+# Share "media" on Loki, mounted at /data. Downloads (/data/downloads) and the
+# libraries are on the same filesystem, so an import is a hardlink and not a copy.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+    name: radarr-media
+spec:
+    capacity:
+        storage: 1Ti
+    accessModes:
+        - ReadWriteMany
+    persistentVolumeReclaimPolicy: Retain
+    storageClassName: ""
+    mountOptions:
+        - nfsvers=4.1
+        - hard
+        - noatime
+    nfs:
+        server: ENC[AES256_GCM,data:A8nI8V07bNRl6Rpy,iv:g5bpLN5TGGQP049WfnC3sv9ZN8qrgBTqCVH5sVq9bRk=,tag:CxccN0VEwLq79aLNu5VlIw==,type:str]
+        path: /volume1/media
+    claimRef:
+        namespace: radarr
+        name: media
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA4aTVqa1BjQTQ3bTZzZUpq
+            VHVCQmtrM3dHVzgrS2pBbWtpQUhXNlVaOTBNCnNxdHNPRzlmNUNzKytZSGYxcitY
+            eHVHSHhRZEVFY0VpZndyTDIzd1I0ZVUKLS0tIER0M241Smk2YTZpMk9BSjZSeGdC
+            aUUzREc5Zi82ZlM5L05Ld21LTWV4R28KyZqs3CwO8zsKfQFvx2A6jIhIxmvYLfEY
+            QHs0h/FT3zMFEfm1vdoaummcdkZ21agdEiTDXsXrs75xCpfgyyuMuQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^server$
+    lastmodified: "2026-12-08T09:03:27Z"
+    mac: ENC[AES256_GCM,data:ll4R+xQYUF8Y6D4hDqImcYQ0MfNTkG5UD3skj8M5h/lu0ep6MA8aYjTZ4f+h5AULPEuGtcVstso5x7d4jHz+iz/F3sPRU4CdO4NuyYCQzlxDIABnaOleNzCTw+E8+P8/a/P3tFaBzUofmrTfPHAgnKjulWHqrp/7QLNyY/f6LoM=,iv:WRoW6IJ6746SjV4Xz4wD5JyrVcCMwfgO8Evq1f1FDRI=,tag:fcd0Nw1PgYBrcUa2IHRRPw==,type:str]
+    version: 3.13.3

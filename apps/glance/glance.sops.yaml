@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: glance
+    namespace: glance
+type: Opaque
+stringData:
+    tailnet-domain: ENC[AES256_GCM,data:pazkO4JlnVRU2AB4ojZosAE=,iv:PiMTGYEm3X5ybo23o0YvqeZmP7rHcXlWbVHwE2/l1+A=,tag:4fmN28zDoaSpWbvUVudVpw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoWVpVWDVsRXhoSXZ6Z3Fx
+            S2Nxc01lYVg5SVYwYlUycnhKL2dISVRJOG1rClgxOStqWXh6bU1DaWIwd2VLek5D
+            cUFPMVN4bXFoZ1FrSFVFRzR5WmducVUKLS0tIFRldmN5bW9kbHUvYTRxczdjYnJp
+            WkNqMXk3WXNBZDBkbkNDUitzcnJsREUKGooLOkJ2/OSrngXDQeU8zbwRK23b3l9o
+            BCVKgcSDGGsSqRIIQ+72FTbCOf/qxZJ/xT/1QsEiHy89trzU8ocsaQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-08T07:55:16Z"
+    mac: ENC[AES256_GCM,data:MOxKJhsc5Ndt6wxk4EysWmTNJuRhhbu0Kvc2djpv3Uov+9qdeB6qwMMaWgI/m7TYmfsIYwInjaKU11nfMmX3C5BsjZdS0OvG04rkQMp+8XHfoxElSbX+ZG6x1UzG294mCCwtJbSFRCJCP5FUVzOSl+PiUUFYI5wRavWZwwlW5pI=,iv:zaq8GXt2KemZ3fTADzAGWJOdOjsmsYKxDbfOtkrImn8=,tag:30JRnQMXu1ZzhjafmYsjiA==,type:str]
+    version: 3.13.3

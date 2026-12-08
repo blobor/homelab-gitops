@@ -175,7 +175,7 @@ pages:
               - title: Homelab
                 links:
                   - title: Synology DSM
-                    url: https://device.example.ts.net
+                    url: https://loki.${TAILNET_DOMAIN}
                   - title: MikroTik
                     url: http://[LAN address]
                   - title: GitOps repo

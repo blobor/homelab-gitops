@@ -22,6 +22,7 @@ spec:
           args: [--config, /app/config/glance.yml]
           env:
             - {name: TZ, value: Europe/Kyiv}
+            - {name: TAILNET_DOMAIN, valueFrom: {secretKeyRef: {name: glance, key: tailnet-domain}}}
           ports:
             - {name: http, containerPort: 8080}
           readinessProbe:

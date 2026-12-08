@@ -8,3 +8,5 @@ configMapGenerator:
   - name: glance-config
     files:
       - glance.yml
+generators:
+  - secret-generator.yaml

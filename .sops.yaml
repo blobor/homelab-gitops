@@ -8,6 +8,10 @@ creation_rules:
   - path_regex: apps/tailnet-backends/.*\.sops\.ya?ml$
     encrypted_regex: ^tailscale\.com/tailnet-fqdn$
     age: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+  # NFS volumes: only the server address
+  - path_regex: volumes\.sops\.ya?ml$
+    encrypted_regex: ^server$
+    age: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
   # Kubernetes Secrets: only data/stringData, so ArgoCD/kustomize can read metadata
   - path_regex: \.sops\.ya?ml$
     encrypted_regex: ^(data|stringData)$

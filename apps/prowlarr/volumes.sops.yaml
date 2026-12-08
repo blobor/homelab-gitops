@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+    name: k8s-backups-prowlarr
+spec:
+    capacity:
+        storage: 20Gi
+    accessModes:
+        - ReadWriteOnce
+    persistentVolumeReclaimPolicy: Retain
+    storageClassName: ""
+    mountOptions:
+        - nfsvers=4.1
+        - hard
+        - noatime
+    nfs:
+        server: ENC[AES256_GCM,data:S5FIUkKmTjy8A1gg,iv:ok1pFyJSFPOZC/OLHvYbS17XCfoLyY2piTxUkxSI2Kg=,tag:dPPPEeekyJafcdoygSksLQ==,type:str]
+        path: /volume1/k8s-backups
+    claimRef:
+        namespace: prowlarr
+        name: k8s-backups
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBJWmlWVVMrakxxZXQxaE1N
+            NldBU3hyb2I1a2Q2RDAyU1RIUFI4QlloOUJFClV4QktxMjJ6UEZsWUF6SDQzb0Ji
+            aWlUQkVzOTRLUnZnZDJ4dkw3NThXTGsKLS0tIEFDVzdoOEt3V3JURXRDR3J1SEVC
+            c1FJZHZUWkpCbEI5bVpKVHhwNWdOQ1UKJjxX+0BQvZJlg777Cb6dMWDLbwHvxU9N
+            sYQMaBNoOgN8OE/fXN2x4AzS91e8h3bgKphDBh3yeY4Za/emxlVB6Q==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^server$
+    lastmodified: "2026-12-08T08:51:02Z"
+    mac: ENC[AES256_GCM,data:4ew/lkIRqFzqQkaAsOugD2e1G9sHk2UnHZdQ3ZtDWXPJi+AJjQRnS/PFbYNamU6gg5RA6b2LzRXLw1RSeBHmWaMoMI13F5koVXJUdIsG+REGbvXAKjfBwyk04+zRosY7oxIGcAvcVXx6OHHYq1AZD5D8AbTBmPlhKiuckfIMPiM=,iv:mdXkUiZ8bH5Ws9O6pGB82GDm20aV42tMl+2g5Lt/T00=,tag:/NTkolybxFSSPoBo2Izr6A==,type:str]
+    version: 3.13.3

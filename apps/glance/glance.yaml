@@ -23,6 +23,7 @@ spec:
           env:
             - {name: TZ, value: Europe/Kyiv}
             - {name: TAILNET_DOMAIN, valueFrom: {secretKeyRef: {name: glance, key: tailnet-domain}}}
+            - {name: WEATHER_LOCATION, valueFrom: {secretKeyRef: {name: glance, key: weather-location}}}
           ports:
             - {name: http, containerPort: 8080}
           readinessProbe:

@@ -4,3 +4,10 @@ resources:
   - scrape.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.nas}
+    targets:
+      - select: {kind: VMStaticScrape, name: synology-loki}
+        fieldPaths: [spec.targetEndpoints.0.params.target.0]

@@ -8,7 +8,7 @@ spec:
   endpointSelector: {}
   enableDefaultDeny: {egress: false, ingress: false}
   egressDeny:
-    - toCIDR: [[LAN subnet]]
+    - toCIDR: [NAS/32]
       toPorts:
         - ports:
             - {port: "2049", protocol: ANY}

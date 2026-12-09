@@ -5,3 +5,10 @@ resources:
   - iscsi-recovery-tmo.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.nas}
+    targets:
+      - select: {kind: StorageClass, name: synology-iscsi}
+        fieldPaths: [parameters.dsm]

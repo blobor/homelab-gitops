@@ -11,7 +11,7 @@ spec:
       interval: 60s
       scrapeTimeout: 30s
       params:
-        target: ["[LAN address]"]
+        target: ["NAS"]
         module: ["system,synology,if_mib"]
         auth: ["synology_v3"]
       relabelConfigs:

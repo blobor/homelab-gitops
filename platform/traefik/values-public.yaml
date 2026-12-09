@@ -94,8 +94,6 @@ podDisruptionBudget:
   enabled: true
   maxUnavailable: 1
 
-service:
-  annotations:
-    lbipam.cilium.io/ips: [LAN address]
+service:   # the load balancer address is in clusters/springfield/traefik-public.yaml
   spec:
     externalTrafficPolicy: Local            # keep the Cloudflare source IP for trustedIPs

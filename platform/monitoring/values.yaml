@@ -93,8 +93,6 @@ grafana:
   resources:
     requests: {cpu: 50m, memory: 768Mi}
   grafana.ini:
-    server:
-      root_url: https://grafana.example.com
     database:
       type: postgres
       host: grafana-db-rw:5432
@@ -106,10 +104,7 @@ grafana:
       secretKeyRef: {name: grafana-db-app, key: password}
   ingress:
     enabled: true
-    ingressClassName: traefik-internal
-    hosts: [grafana.example.com]
-    tls:
-      - hosts: [grafana.example.com]   # wildcard certificate from the Traefik TLSStore
+    ingressClassName: traefik-internal   # the host and root_url are in clusters/springfield/monitoring.yaml
   admin:
     existingSecret: grafana-admin
     userKey: admin-user

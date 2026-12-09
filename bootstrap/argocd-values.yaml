@@ -1,14 +1,10 @@
 # ArgoCD (argo/argo-cd chart) with KSOPS in the repo-server.
 # Applied by hand once: helm install argo-cd argo/argo-cd -n argocd -f bootstrap/argocd-values.yaml
 fullnameOverride: argocd
-global:
-  domain: argo.example.com
 server:
   ingress:
     enabled: true
-    ingressClassName: traefik-internal
-    extraTls:
-      - hosts: [argo.example.com]   # wildcard certificate from the Traefik TLSStore
+    ingressClassName: traefik-internal   # the host is in clusters/springfield/argocd.yaml
 dex:
   enabled: false
 controller:

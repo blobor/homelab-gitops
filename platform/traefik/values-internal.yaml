@@ -62,9 +62,7 @@ podDisruptionBudget:
   enabled: true
   maxUnavailable: 1
 
-service:
-  annotations:
-    lbipam.cilium.io/ips: [LAN address]
+service:   # the load balancer address is in clusters/springfield/traefik-internal.yaml
   additionalServices:
     tailnet:                                # exposed in the tailnet by the Tailscale operator as springfield-ingress
       spec:

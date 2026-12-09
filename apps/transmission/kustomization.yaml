@@ -15,3 +15,10 @@ generators:
   - secret-generator.yaml
 components:
   - ../../components/private
+# A name in [name=...] is a regular expression, so each name is anchored.
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_private}
+    targets:
+      - select: {kind: Deployment, name: transmission}
+        fieldPaths: ["spec.template.spec.containers.[name=^transmission$].env.[name=^HOST_WHITELIST$].value"]
+        options: {delimiter: ".", index: 99}

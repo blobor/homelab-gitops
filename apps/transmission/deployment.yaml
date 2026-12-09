@@ -23,7 +23,7 @@ spec:
             - {name: PUID, value: "1031"}           # user arr on Loki: write access to bucket
             - {name: PGID, value: "65538"}          # group media-rw on Loki: write access to media
             - {name: PEERPORT, value: "51413"}
-            - {name: HOST_WHITELIST, value: dl.example.com}
+            - {name: HOST_WHITELIST, value: dl}
             - name: USER
               valueFrom: {secretKeyRef: {name: transmission-rpc, key: USER}}
             - name: PASS

@@ -17,7 +17,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       hostAliases:                # the public DNS answer works only on tailnet devices, and the setup checks call this name
-        - {ip: [LAN address], hostnames: [drive.example.com]}
+        - {ip: [LAN address], hostnames: [drive]}
       securityContext:
         runAsNonRoot: true
         runAsUser: 33
@@ -50,7 +50,7 @@ spec:
             - name: EUROOFFICE_JWT_SECRET
               valueFrom: {secretKeyRef: {name: nextcloud, key: EUROOFFICE_JWT_SECRET}}
             - {name: OVERWRITEPROTOCOL, value: https}
-            - {name: OVERWRITECLIURL, value: "https://drive.example.com"}
+            - {name: OVERWRITECLIURL, value: "https://drive"}
             - {name: TRUSTED_PROXIES, value: 10.244.0.0/16}
             # NC_<key> overrides the same key of config.php. Strings only: a boolean "false" reads as true.
             - name: NC_dbpassword                    # config.php keeps the password of the install day

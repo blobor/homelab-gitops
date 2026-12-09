@@ -13,3 +13,15 @@ generators:
   - secret-generator.yaml
 components:
   - ../../components/private
+# A name in [name=...] is a regular expression, so each name is anchored.
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_private}
+    targets:
+      - select: {kind: Deployment, name: ghostfolio}
+        fieldPaths: ["spec.template.spec.containers.[name=^ghostfolio$].env.[name=^ROOT_URL$].value"]
+        options: {delimiter: ".", index: 99}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.auth}
+    targets:
+      - select: {kind: Deployment, name: ghostfolio}
+        fieldPaths: ["spec.template.spec.containers.[name=^ghostfolio$].env.[name=^OIDC_ISSUER$].value"]
+        options: {delimiter: "/", index: 2}

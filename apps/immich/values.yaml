@@ -67,17 +67,6 @@ server:
       globalMounts:
         - {path: /data/thumbs, subPath: thumbs}
         - {path: /data/encoded-video, subPath: encoded-video}
-  ingress:
-    main:
-      enabled: true
-      className: traefik-internal
-      hosts:
-        - host: photos.example.com
-          paths:
-            - path: /
-              service: {identifier: main}
-      tls:
-        - hosts: [photos.example.com]
 
 machine-learning:
   controllers:

@@ -1,0 +1,14 @@
+# Full UI incl. admin, tailnet only.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: authentik-server
+spec:
+  ingressClassName: traefik-internal
+  tls:
+    - hosts: [auth]
+  rules:
+    - host: auth
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: authentik-server, port: {number: 80}}}}

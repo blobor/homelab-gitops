@@ -1,0 +1,8 @@
+# The chart reads these values as environment variables. The rules in kustomization.yaml put in the real hosts.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kite-urls
+data:
+  host: https://k8s
+  oauth-issuer: https://auth/application/o/kite/

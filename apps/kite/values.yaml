@@ -3,8 +3,6 @@
 # every request with that one ServiceAccount, and its own RBAC sits on top.
 fullnameOverride: kite
 
-host: https://k8s.example.com     # for the OAuth redirect URL
-
 # JWT_SECRET, KITE_ENCRYPT_KEY, OAUTH_CLIENT_SECRET, SUPERUSER_PASSWORD (SOPS, manifests/).
 secret:
   create: false
@@ -38,7 +36,7 @@ config:
     - name: authentik
       clientId: kite
       clientSecret: ${OAUTH_CLIENT_SECRET}
-      issuer: https://auth.example.com/application/o/kite/
+      issuer: ${OAUTH_ISSUER}
       scopes: openid,profile,email
       usernameClaim: preferred_username
       groupsClaim: groups
@@ -57,18 +55,13 @@ config:
         oidcGroups: [kubernetes-viewers]
 
 extraEnvs:
+  - {name: HOST, valueFrom: {configMapKeyRef: {name: kite-urls, key: host}}}   # for the OAuth redirect URL
+  - {name: OAUTH_ISSUER, valueFrom: {configMapKeyRef: {name: kite-urls, key: oauth-issuer}}}
   - {name: HOME, value: /tmp}               # read-only root filesystem
   - {name: DISABLE_VERSION_CHECK, value: "true"}   # Renovate tracks the version
 
 ingress:
-  enabled: true
-  className: traefik-internal
-  hosts:
-    - host: k8s.example.com
-      paths:
-        - {path: /, pathType: Prefix}
-  tls:
-    - hosts: [k8s.example.com]   # wildcard certificate from the Traefik TLSStore
+  enabled: false              # the Ingress is in manifests/ingress.yaml
 
 podSecurityContext:
   runAsNonRoot: true

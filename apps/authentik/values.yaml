@@ -34,12 +34,8 @@ server:
   resources:
     requests: {cpu: 100m, memory: 512Mi}
     limits: {memory: 1Gi}
-  ingress:                                   # full UI incl. admin, tailnet only
-    enabled: true
-    ingressClassName: traefik-internal
-    hosts: [auth.example.com]
-    tls:
-      - hosts: [auth.example.com]
+  ingress:
+    enabled: false                           # the Ingress is in manifests/ingress.yaml
 
 worker:
   resources:

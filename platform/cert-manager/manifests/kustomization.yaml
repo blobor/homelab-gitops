@@ -7,7 +7,7 @@ generators:
 components:
   - ../../../components/private
 replacements:
-  - source: {kind: ConfigMap, name: private-values, fieldPath: data.zone}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_zone}
     targets:
       - select: {kind: ClusterIssuer}
         fieldPaths: [spec.acme.solvers.*.selector.dnsZones.0]

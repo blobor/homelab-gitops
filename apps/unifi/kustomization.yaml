@@ -17,7 +17,7 @@ replacements:
       - select: {kind: Service, name: unifi-devices}
         fieldPaths:
           - metadata.annotations.lbipam\.cilium\.io/ips
-  - source: {kind: ConfigMap, name: private-values, fieldPath: data.net_devices}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.cidr_devices}
     targets:
       - select: {kind: CiliumNetworkPolicy, name: unifi}
         fieldPaths:

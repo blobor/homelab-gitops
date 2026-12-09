@@ -7,7 +7,7 @@ generators:
 components:
   - ../../../components/private
 replacements:
-  - source: {kind: ConfigMap, name: private-values, fieldPath: data.nas}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.ip_nas}
     targets:
       - select: {kind: VMStaticScrape, name: synology-loki}
         fieldPaths: [spec.targetEndpoints.0.params.target.0]

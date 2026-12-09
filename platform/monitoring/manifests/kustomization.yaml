@@ -12,7 +12,7 @@ generators:
 components:
   - ../../../components/private
 replacements:
-  - source: {kind: ConfigMap, name: private-values, fieldPath: data.node_controlplane}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.ip_controlplane}
     targets:
       - select: {kind: VMStaticScrape, name: kube-etcd}
         fieldPaths:

@@ -11,7 +11,7 @@ components:
   - ../../components/private
 # A name in [name=...] is a regular expression, so each name is anchored.
 replacements:
-  - source: {kind: ConfigMap, name: private-values, fieldPath: data.node_controlplane}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.ip_controlplane}
     targets:
       - select: {kind: CronJob, name: etcd-snapshot}
         fieldPaths:

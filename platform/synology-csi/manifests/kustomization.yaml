@@ -8,7 +8,7 @@ generators:
 components:
   - ../../../components/private
 replacements:
-  - source: {kind: ConfigMap, name: private-values, fieldPath: data.nas}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.ip_nas}
     targets:
       - select: {kind: StorageClass, name: synology-iscsi}
         fieldPaths: [parameters.dsm]

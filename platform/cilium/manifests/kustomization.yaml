@@ -6,7 +6,7 @@ resources:
 components:
   - ../../../components/private
 replacements:
-  - source: {kind: ConfigMap, name: private-values, fieldPath: data.nas}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.ip_nas}
     targets:
       - select: {kind: CiliumClusterwideNetworkPolicy, name: deny-pods-to-nas}
         fieldPaths: [spec.egressDeny.0.toCIDR.0]

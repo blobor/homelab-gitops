@@ -24,7 +24,7 @@ replacements:
       - select: {kind: ConfigMap, name: private-hosts}
         fieldPaths: [data.auth, data.photos, data.tv]
         options: {delimiter: ".", index: 99}
-  - source: {kind: ConfigMap, name: private-values, fieldPath: data.nas}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.ip_nas}
     targets:
       - select: {kind: PersistentVolume}
         fieldPaths: [spec.nfs.server]

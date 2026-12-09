@@ -12,3 +12,13 @@ generators:
   - secret-generator.yaml
 components:
   - ../../components/private
+# A name in [name=...] is a regular expression, so each name is anchored.
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_private}
+    targets:
+      - select: {kind: Deployment, name: glance}
+        fieldPaths: ["spec.template.spec.containers.[name=^glance$].env.[name=^DOMAIN_PRIVATE$].value"]
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_public}
+    targets:
+      - select: {kind: Deployment, name: glance}
+        fieldPaths: ["spec.template.spec.containers.[name=^glance$].env.[name=^DOMAIN_PUBLIC$].value"]

@@ -14,9 +14,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [paper.example.com]
+    - hosts: [paper]
   rules:
-    - host: paper.example.com
+    - host: paper
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: paperless, port: {name: web}}}}

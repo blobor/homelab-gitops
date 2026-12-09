@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: private-values
+    annotations:
+        config.kubernetes.io/local-config: "true"
+data:
+    domain_public: ENC[AES256_GCM,data:advllmR0Ls9kSVHV4q0=,iv:n6aygYsLeq/NaVRk4yoo2IlLOSBSQ9ccL3jyTk4MkjY=,tag:+WQ8JlBiDAa9qCRJEAArWA==,type:str]
+    domain_private: ENC[AES256_GCM,data:CwfbVUebU/tHx06CC7bmp3kjn6pdiA==,iv:Tg/17XR77HqakAJdYagAD+a8Qb/OZuQU6405eYmR4QY=,tag:Ku2AhffhqU8qNDh3o3N36Q==,type:str]
+    nas: ENC[AES256_GCM,data:1wrOAIFhZps8G/Gd,iv:Ny3rvgqGz/j7G5jWD3v5m5ghOSsHhJESzrA4lm+Fs+w=,tag:QjIvfMT/+hjDVY2tvHukbw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNbCtxV0pqRDE0bEpRd1U1
+            b3NLSkVjV1dSUktlU3c0YkJPMmF5QmJ0elQwCi9jWWFZZnJUT2s3SmJINVprcXl1
+            OUlTaDh2dEdGV00yT0M0R3E0YTVHRG8KLS0tIGN0RW9LVS9OQnFKVmE0RUhydkNQ
+            dXBZQjdSRWZwSHJuYVl3cjR6a044YVUK2tYCXPyJ87JsT5JWER6UW+iJuhrm6E0t
+            +q0vxcmK2SEQnDYWCCmyjYzfIcH9RuE9dPxPO7RV1mhwb0hU5mTg7w==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-08T15:00:52Z"
+    mac: ENC[AES256_GCM,data:661oHxFn54AOZxMPygGpnaLuPWsBTcY+0rrgVu1CNfetxRewybp33ByTS93RQLr3vAHfl2JGYL6R3ZC6gVEWMipXW+D50abDULu5aj0qXAZ/hCwBuFrvESsRiw8Y3TjFVXjYr9SlraoLEMBnqpKZeP5asPnbwDwPaxXRPFktpys=,iv:i9SHf33uVYHB+cEewY6rduXqzed9xK+qy9q4XTZcHcE=,tag:lDlhFDAkiIQTwFsS0gxN7w==,type:str]
+    version: 3.13.3

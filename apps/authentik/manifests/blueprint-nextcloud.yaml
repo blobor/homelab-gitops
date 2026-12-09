@@ -25,9 +25,9 @@ data:
           signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
           # No post-logout redirect URI: with one, authentik demands an id_token_hint, which user_oidc sends only with --send-id-token-hint=1.
           redirect_uris:
-            - {matching_mode: strict, url: "https://drive.example.com/apps/user_oidc/code"}
+            - {matching_mode: strict, url: "https://drive/apps/user_oidc/code"}
             # in case the rewrite block of .htaccess is ever missing
-            - {matching_mode: strict, url: "https://drive.example.com/index.php/apps/user_oidc/code"}
+            - {matching_mode: strict, url: "https://drive/index.php/apps/user_oidc/code"}
           property_mappings:
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
@@ -38,7 +38,7 @@ data:
         attrs:
           name: Nextcloud
           provider: !KeyOf provider
-          meta_launch_url: https://drive.example.com
+          meta_launch_url: https://drive
       # Only group members can log in.
       - model: authentik_policies.policybinding
         identifiers:

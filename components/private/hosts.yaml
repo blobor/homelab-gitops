@@ -9,5 +9,9 @@ data:
   auth: auth
   photos: photos
   tv: tv
-  office: office
   drive: drive
+  k8s: k8s
+  money: money
+  office: office
+  paper: paper
+  photos-private: photos

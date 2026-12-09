@@ -20,7 +20,7 @@ data:
           grant_types: [authorization_code, refresh_token]
           signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
           redirect_uris:
-            - {matching_mode: strict, url: "https://money.example.com/api/auth/oidc/callback"}
+            - {matching_mode: strict, url: "https://money/api/auth/oidc/callback"}
           property_mappings:
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
@@ -30,4 +30,4 @@ data:
         attrs:
           name: Ghostfolio
           provider: !KeyOf provider
-          meta_launch_url: https://money.example.com
+          meta_launch_url: https://money

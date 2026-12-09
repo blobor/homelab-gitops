@@ -21,3 +21,48 @@ replacements:
       - select: {kind: IngressRoute, name: authentik-public}
         fieldPaths: [spec.routes.0.match]
         options: {delimiter: "`", index: 1}
+  # A blueprint is YAML inside a ConfigMap. The build writes it again with another indent, the content stays the same.
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.money}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprint-ghostfolio}
+        fieldPaths:
+          - 'data.ghostfolio\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.0.url'
+          - 'data.ghostfolio\.yaml.entries.[model=^authentik_core.application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.photos}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprints}
+        fieldPaths:
+          - 'data.immich\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.1.url'
+          - 'data.immich\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.2.url'
+          - 'data.immich\.yaml.entries.[model=^authentik_core.application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.photos-private}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprints}
+        fieldPaths:
+          - 'data.immich\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.3.url'
+          - 'data.immich\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.4.url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.k8s}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprint-kite}
+        fieldPaths:
+          - 'data.kite\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.0.url'
+          - 'data.kite\.yaml.entries.[model=^authentik_core.application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.drive}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprint-nextcloud}
+        fieldPaths:
+          - 'data.nextcloud\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.0.url'
+          - 'data.nextcloud\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.1.url'
+          - 'data.nextcloud\.yaml.entries.[model=^authentik_core.application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.paper}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprint-paperless}
+        fieldPaths:
+          - 'data.paperless\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.0.url'
+          - 'data.paperless\.yaml.entries.[model=^authentik_core.application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}

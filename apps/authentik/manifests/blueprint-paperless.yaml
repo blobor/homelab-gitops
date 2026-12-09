@@ -23,7 +23,7 @@ data:
           grant_types: [authorization_code, refresh_token]
           signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
           redirect_uris:
-            - {matching_mode: strict, url: "https://paper.example.com/accounts/oidc/authentik/login/callback/"}
+            - {matching_mode: strict, url: "https://paper/accounts/oidc/authentik/login/callback/"}
             - {matching_mode: strict, url: "x-paperless://oidc-callback"}
           property_mappings:
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
@@ -35,7 +35,7 @@ data:
         attrs:
           name: Paperless
           provider: !KeyOf provider
-          meta_launch_url: https://paper.example.com
+          meta_launch_url: https://paper
       # Only group members can log in.
       - model: authentik_policies.policybinding
         identifiers:

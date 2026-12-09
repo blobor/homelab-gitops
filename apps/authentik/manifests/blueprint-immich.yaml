@@ -21,10 +21,10 @@ data:
           signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
           redirect_uris:
             - {matching_mode: strict, url: "app.immich:///oauth-callback"}
-            - {matching_mode: strict, url: "https://photos.example.com/auth/login"}
-            - {matching_mode: strict, url: "https://photos.example.com/user-settings"}
-            - {matching_mode: strict, url: "https://photos.example.com/auth/login"}
-            - {matching_mode: strict, url: "https://photos.example.com/user-settings"}
+            - {matching_mode: strict, url: "https://photos/auth/login"}
+            - {matching_mode: strict, url: "https://photos/user-settings"}
+            - {matching_mode: strict, url: "https://photos-private/auth/login"}
+            - {matching_mode: strict, url: "https://photos-private/user-settings"}
           property_mappings:
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
@@ -34,4 +34,4 @@ data:
         attrs:
           name: Immich
           provider: !KeyOf provider
-          meta_launch_url: https://photos.example.com
+          meta_launch_url: https://photos

@@ -24,7 +24,7 @@ data:
           grant_types: [authorization_code, refresh_token]
           signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
           redirect_uris:
-            - {matching_mode: strict, url: "https://k8s.example.com/api/auth/callback"}
+            - {matching_mode: strict, url: "https://k8s/api/auth/callback"}
           property_mappings:
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
@@ -35,7 +35,7 @@ data:
         attrs:
           name: Kite
           provider: !KeyOf provider
-          meta_launch_url: https://k8s.example.com
+          meta_launch_url: https://k8s
       # Only group members can log in.
       - model: authentik_policies.policybinding
         identifiers:

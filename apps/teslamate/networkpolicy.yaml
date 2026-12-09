@@ -1,0 +1,84 @@
+# The operator needs the status port for updates and failover. Instances of one cluster need each other for replication and the isolation check.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: teslamate-db
+spec:
+  endpointSelector:
+    matchLabels: {cnpg.io/cluster: teslamate-db}
+  ingress:
+    - fromEndpoints:
+        - matchLabels: {app: teslamate}
+        - matchLabels: {app: teslamate-grafana}
+        - matchLabels: {app: teslamate-backup}
+      toPorts:
+        - ports: [{port: "5432", protocol: TCP}]
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cnpg-system
+            app.kubernetes.io/name: cloudnative-pg
+        - matchLabels: {cnpg.io/cluster: teslamate-db}
+      toPorts:
+        - ports: [{port: "5432", protocol: TCP}, {port: "8000", protocol: TCP}]
+---
+# The pod holds the Tesla tokens, so its egress is limited to the hosts it needs.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: teslamate
+spec:
+  endpointSelector:
+    matchLabels: {app: teslamate}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: traefik
+            app.kubernetes.io/instance: traefik-internal-traefik
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: glance
+            app: glance
+      toPorts:
+        - ports: [{port: "4000", protocol: TCP}]
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+          # All names stay permitted. The rule sends DNS through the Cilium proxy, which toFQDNs below needs.
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toEndpoints:
+        - matchLabels: {cnpg.io/cluster: teslamate-db}
+      toPorts:
+        - ports: [{port: "5432", protocol: TCP}]
+    - toFQDNs:
+        - matchName: auth.tesla.com
+        - matchName: owner-api.teslamotors.com
+        - matchName: streaming.vn.teslamotors.com
+        - matchName: nominatim.openstreetmap.org
+        - matchName: api.github.com
+        - matchName: s3.amazonaws.com
+        - matchName: step.esa.int
+      toPorts:
+        - ports: [{port: "443", protocol: TCP}]
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: teslamate-grafana
+spec:
+  endpointSelector:
+    matchLabels: {app: teslamate-grafana}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: traefik
+            app.kubernetes.io/instance: traefik-internal-traefik
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: glance
+            app: glance
+      toPorts:
+        - ports: [{port: "3000", protocol: TCP}]

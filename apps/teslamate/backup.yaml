@@ -1,0 +1,88 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: k8s-backups-teslamate
+spec:
+  capacity:
+    storage: 20Gi
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions: [nfsvers=4.1, hard, noatime]
+  nfs:
+    server: NAS
+    path: /volume1/k8s-backups
+  claimRef:
+    namespace: teslamate
+    name: k8s-backups
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: k8s-backups
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: ""
+  volumeName: k8s-backups-teslamate
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-dump
+spec:
+  schedule: "05 3 * * *"
+  timeZone: Europe/Kyiv
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 1800   # a job that hangs on the hard NFS mount would block all later runs
+      template:
+        metadata:
+          labels: {app: teslamate-backup}
+        spec:
+          restartPolicy: OnFailure
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile: {type: RuntimeDefault}
+          initContainers:
+            - name: dump
+              image: ghcr.io/cloudnative-pg/postgresql:18.7-202612070809-standard-trixie
+              command: [sh, -c, 'pg_dump -Fc -f /work/teslamate.dump']
+              env:
+                - {name: PGHOST, value: teslamate-db-rw}
+                - {name: PGDATABASE, value: teslamate}
+                - name: PGUSER
+                  valueFrom: {secretKeyRef: {name: teslamate-db-app, key: username}}
+                - name: PGPASSWORD
+                  valueFrom: {secretKeyRef: {name: teslamate-db-app, key: password}}
+              securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+              volumeMounts:
+                - {name: work, mountPath: /work}
+          containers:
+            - name: store
+              image: busybox:1.38
+              command:
+                - sh
+                - -c
+                - |
+                  set -eu
+                  mkdir -p /backup/postgres/teslamate
+                  cp /work/teslamate.dump "/backup/postgres/teslamate/teslamate-$(date +%F-%H%M).dump"
+                  ls -1t /backup/postgres/teslamate/teslamate-*.dump | tail -n +15 | xargs -r rm -f
+                  ls -lh /backup/postgres/teslamate
+              securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+              volumeMounts:
+                - {name: work, mountPath: /work}
+                - {name: backup, mountPath: /backup}
+          volumes:
+            - {name: work, emptyDir: {}}
+            - {name: backup, persistentVolumeClaim: {claimName: k8s-backups}}

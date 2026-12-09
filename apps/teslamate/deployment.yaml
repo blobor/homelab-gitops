@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: teslamate
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: teslamate}
+  template:
+    metadata:
+      labels: {app: teslamate}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: teslamate
+          image: teslamate/teslamate:4.5.0
+          env:
+            - {name: TZ, value: Europe/Kyiv}
+            - {name: VIRTUAL_HOST, value: tesla}
+            - {name: CHECK_ORIGIN, value: "true"}
+            - {name: DISABLE_MQTT, value: "true"}
+            - {name: DATABASE_HOST, value: teslamate-db-rw}
+            - {name: DATABASE_NAME, value: teslamate}
+            - name: DATABASE_USER
+              valueFrom: {secretKeyRef: {name: teslamate-db-app, key: username}}
+            - name: DATABASE_PASS
+              valueFrom: {secretKeyRef: {name: teslamate-db-app, key: password}}
+            - name: ENCRYPTION_KEY
+              valueFrom: {secretKeyRef: {name: teslamate, key: ENCRYPTION_KEY}}
+          ports:
+            - {name: web, containerPort: 4000}
+          startupProbe:
+            httpGet: {path: /health_check, port: web}
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /health_check, port: web}
+            periodSeconds: 30
+          readinessProbe:
+            httpGet: {path: /health_check, port: web}
+            periodSeconds: 15
+          resources:
+            requests: {cpu: 50m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}

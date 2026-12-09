@@ -35,8 +35,6 @@ Not allowed in plain text in any file, comment, commit message or PR text:
 - absolute paths from a local machine (`/home/<user>/...`)
 - references to private notes, plans or tickets
 
-A few Helm values files and the Talos files still contain the domain or a LAN address. This is known debt, not a pattern. Do not copy these values into new files or new lines.
-
 The domain and the home network addresses come from `components/private` (see "Private values"). If a change needs a value that is not in that component, stop and ask the owner. Do not choose a workaround on your own.
 
 A hash is not protection: anyone can test a guessed email address against its hash. Do not commit a hash in place of the value.
@@ -50,7 +48,7 @@ Stop. Tell the owner what it is and where it is, and do not repeat the value. Do
 | Path | Content |
 |---|---|
 | `bootstrap/` | Applied by hand once: Argo CD Helm values and the root Application |
-| `clusters/springfield/` | One Argo CD `Application` per component. Cluster entry point |
+| `clusters/springfield/` | One Argo CD `Application` per component, listed in `kustomization.yaml`. Cluster entry point |
 | `platform/<component>/` | Cluster infrastructure (CNI, ingress, certificates, storage, monitoring) |
 | `apps/<app>/` | User workloads |
 | `components/private/` | Private values in one SOPS file, and the kustomize rules that put them into manifests |
@@ -65,7 +63,7 @@ Each file in `clusters/springfield/` uses one of three patterns:
 2. **Upstream Helm chart with values from this repository.** Sources: the chart, this repository as `ref: values` with `$values/<dir>/values.yaml`, and optionally `<dir>/manifests` for extra resources. Example: `apps/authentik`.
 3. **Upstream Helm chart without a values file.** Settings, if any, are in the Application. Example: `clusters/springfield/cloudnative-pg.yaml`.
 
-Chart versions are pinned in `targetRevision` in `clusters/springfield/`.
+Chart versions are pinned in `targetRevision` in `clusters/springfield/`. Add a new file to `clusters/springfield/kustomization.yaml`: Argo CD deploys only the files in that list.
 
 ## Conventions
 
@@ -97,7 +95,8 @@ Copy the structure of the nearest existing app, but not its private values (see 
 - A rule for one named object goes into `replacements` in the `kustomization.yaml` of its directory. Copy a rule from a directory with the same case: `apps/ghostfolio` for a URL in an env value, `apps/plex` for a load balancer address, `apps/authentik/manifests` for a Traefik route and a blueprint.
 - A name in `[name=...]` is a regular expression. Anchor it: `[name=^ROOT_URL$]`.
 - A config file or a script cannot take a rule. Read the value from an environment variable, and let a rule set the variable. Examples: `apps/glance`, `apps/nextcloud`.
-- Helm values cannot take a rule. Move the object into `<dir>/manifests`, or let the chart read an environment variable from a ConfigMap that a rule fills in. Example: `apps/kite`.
+- Helm values cannot take a rule. Move the object into `<dir>/manifests`, or let the chart read an environment variable from a ConfigMap that a rule fills in. Example: `apps/kite`. If the chart must get the value itself, put a placeholder in `valuesObject` of the Application and the rule in `clusters/springfield/kustomization.yaml`. Example: `clusters/springfield/monitoring.yaml`.
+- `talos/gen-configs.sh` reads the address of the Kubernetes API from `private-values.sops.yaml` and puts it in place of `VIP`.
 - A new value needs the age key. If a change needs one, stop and ask the owner.
 
 ## Comments
@@ -106,7 +105,7 @@ Write comments in English. The default is no comment. Add one only for a line th
 
 ## Check a change
 
-- `pre-commit run --all-files` runs gitleaks, the SOPS encryption check and the check of Ingress hosts and NFS servers. Run `pre-commit install` once per clone.
+- `pre-commit run --all-files` runs gitleaks, the SOPS encryption check and the check of Ingress hosts, NFS servers and the Application list. Run `pre-commit install` once per clone.
 - Argo CD builds kustomize directories with `--enable-alpha-plugins --enable-exec` (KSOPS). A local build with these options needs the age key and prints decrypted Secrets. Ask the owner first and do not print the output.
 - There is no CI. The local checks are the only automatic guard.
 

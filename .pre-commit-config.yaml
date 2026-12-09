@@ -14,3 +14,9 @@ repos:
         language: system
         files: \.sops\.ya?ml$
         exclude: ^\.sops\.yaml$
+      - id: private-values
+        name: Ingress hosts and NFS servers come from components/private
+        entry: bash components/private/check.sh
+        language: system
+        pass_filenames: false
+        files: \.ya?ml$

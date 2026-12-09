@@ -108,6 +108,14 @@ pages:
                 url: https://drive.${DOMAIN_PRIVATE}/apps/office/
                 check-url: http://office.office.svc.cluster.local/healthcheck
                 icon: mdi:file-document-edit
+              - title: TeslaMate
+                url: https://tesla.${DOMAIN_PRIVATE}
+                check-url: http://teslamate.teslamate.svc.cluster.local:4000/health_check
+                icon: si:tesla
+              - title: TeslaMate Grafana
+                url: https://tesla-grafana.${DOMAIN_PRIVATE}
+                check-url: http://teslamate-grafana.teslamate.svc.cluster.local:3000/api/health
+                icon: si:grafana
               - title: Bender
                 url: https://bender.pve.${DOMAIN_PRIVATE}
                 check-url: https://proxmox-bender.tailnet-backends.svc.cluster.local:8006

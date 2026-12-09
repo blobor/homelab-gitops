@@ -37,7 +37,7 @@ Not allowed in plain text in any file, comment, commit message or PR text:
 
 Older files contain the domain, LAN addresses, the tailnet name and a city. This is known debt, not a pattern. Do not copy these values into new files or new lines.
 
-If a change needs one of the values above (a new Ingress host, an NFS server address), stop and ask the owner. Do not choose a workaround on your own.
+An Ingress host and an NFS server address take their private part from `components/private` (see "Conventions"). If a change needs one of the values above in any other place, stop and ask the owner. Do not choose a workaround on your own.
 
 A hash is not protection: anyone can test a guessed email address against its hash. Do not commit a hash in place of the value.
 
@@ -53,6 +53,7 @@ Stop. Tell the owner what it is and where it is, and do not repeat the value. Do
 | `clusters/springfield/` | One Argo CD `Application` per component. Cluster entry point |
 | `platform/<component>/` | Cluster infrastructure (CNI, ingress, certificates, storage, monitoring) |
 | `apps/<app>/` | User workloads |
+| `components/private/` | Private values in one SOPS file, and the kustomize rules that put them into manifests |
 | `talos/` | Talos machine config patches, encrypted machine secrets, `gen-configs.sh` |
 | `renovate.json5` | Dependency update rules |
 
@@ -74,8 +75,9 @@ Chart versions are pinned in `targetRevision` in `clusters/springfield/`.
 - **Images:** pin a tag. Do not use `latest`. For an image in Helm values, put a `# renovate: datasource=... depName=...` comment on the line above.
 - **Database:** CloudNativePG `Cluster` named `<app>-db`. The app reads credentials from the `<app>-db-app` Secret and connects to `<app>-db-rw`.
 - **Network policy:** `CiliumNetworkPolicy`, one per workload. A new app gets its policies in its first commit.
-- **Ingress, internal:** `Ingress` with `ingressClassName: traefik-internal` and host `<name>.private.<domain>`.
+- **Ingress, internal:** `Ingress` with `ingressClassName: traefik-internal` and host `<name>`, without the domain.
 - **Ingress, public:** Traefik `IngressRoute` with `ingressClassName: traefik-public` and host `<name>.<domain>`. An app is public only when the owner asks for it.
+- **Private values:** a kustomize directory with an `Ingress` or an NFS `PersistentVolume` lists `components/private` under `components`. Write the host without the domain and the NFS server as `server: NAS`. The component puts in the real values at build time. It changes each `Ingress` and each `PersistentVolume` of the directory and does not read the placeholder.
 - **SSO:** Authentik blueprint `apps/authentik/manifests/blueprint-<app>.yaml`, listed in `apps/authentik/values.yaml`. The client secret comes from the Authentik SOPS Secret.
 - **Least privilege:** give a new workload only the access it needs: network policy, SSO group, no extra mounts or permissions.
 
@@ -87,7 +89,7 @@ Write comments in English. The default is no comment. Add one only for a line th
 
 ## Check a change
 
-- `pre-commit run --all-files` runs gitleaks and the SOPS encryption check. Run `pre-commit install` once per clone.
+- `pre-commit run --all-files` runs gitleaks, the SOPS encryption check and the check of Ingress hosts and NFS servers. Run `pre-commit install` once per clone.
 - Argo CD builds kustomize directories with `--enable-alpha-plugins --enable-exec` (KSOPS). A local build with these options needs the age key and prints decrypted Secrets. Ask the owner first and do not print the output.
 - There is no CI. The local checks are the only automatic guard.
 

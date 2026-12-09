@@ -2,7 +2,7 @@
 # Kubernetes API VIP (talosctl always talks to node IPs, never the VIP).
 apiVersion: v1alpha1
 kind: Layer2VIPConfig
-name: [LAN address]
+name: VIP
 link: ens18
 ---
 # No kube-proxy — Cilium kube-proxy replacement. KubeProxyConfig is a control-plane-only document.

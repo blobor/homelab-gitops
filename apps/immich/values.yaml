@@ -38,7 +38,7 @@ server:
     main:
       strategy: Recreate
       pod:
-        labels: {scheduling.example.com/gpu: "true"}
+        labels: {scheduling.homelab/gpu: "true"}
         affinity:
           podAntiAffinity:
             preferredDuringSchedulingIgnoredDuringExecution:
@@ -46,7 +46,7 @@ server:
                 podAffinityTerm:
                   topologyKey: kubernetes.io/hostname
                   namespaceSelector: {}
-                  labelSelector: {matchLabels: {scheduling.example.com/gpu: "true"}}
+                  labelSelector: {matchLabels: {scheduling.homelab/gpu: "true"}}
       containers:
         main:
           env:
@@ -84,7 +84,7 @@ machine-learning:
     main:
       strategy: Recreate
       pod:
-        labels: {scheduling.example.com/gpu: "true"}
+        labels: {scheduling.homelab/gpu: "true"}
         affinity:
           podAntiAffinity:
             preferredDuringSchedulingIgnoredDuringExecution:
@@ -92,7 +92,7 @@ machine-learning:
                 podAffinityTerm:
                   topologyKey: kubernetes.io/hostname
                   namespaceSelector: {}
-                  labelSelector: {matchLabels: {scheduling.example.com/gpu: "true"}}
+                  labelSelector: {matchLabels: {scheduling.homelab/gpu: "true"}}
       containers:
         main:
           image:

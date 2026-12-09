@@ -10,7 +10,7 @@ spec:
     matchLabels: {app: ovms}
   template:
     metadata:
-      labels: {app: ovms, scheduling.example.com/gpu: "true"}
+      labels: {app: ovms, scheduling.homelab/gpu: "true"}
     spec:
       affinity:
         podAntiAffinity:
@@ -19,7 +19,7 @@ spec:
               podAffinityTerm:
                 topologyKey: kubernetes.io/hostname
                 namespaceSelector: {}
-                labelSelector: {matchLabels: {scheduling.example.com/gpu: "true"}}
+                labelSelector: {matchLabels: {scheduling.homelab/gpu: "true"}}
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true

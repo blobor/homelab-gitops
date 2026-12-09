@@ -10,7 +10,7 @@ spec:
     matchLabels: {app: plex}
   template:
     metadata:
-      labels: {app: plex, scheduling.example.com/gpu: "true"}
+      labels: {app: plex, scheduling.homelab/gpu: "true"}
     spec:
       affinity:
         podAntiAffinity:
@@ -19,7 +19,7 @@ spec:
               podAffinityTerm:
                 topologyKey: kubernetes.io/hostname
                 namespaceSelector: {}
-                labelSelector: {matchLabels: {scheduling.example.com/gpu: "true"}}
+                labelSelector: {matchLabels: {scheduling.homelab/gpu: "true"}}
       hostname: plex                # server name if FriendlyName is unset
       containers:
         - name: plex

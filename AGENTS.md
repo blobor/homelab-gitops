@@ -35,9 +35,9 @@ Not allowed in plain text in any file, comment, commit message or PR text:
 - absolute paths from a local machine (`/home/<user>/...`)
 - references to private notes, plans or tickets
 
-Older files contain the domain, LAN addresses, the tailnet name and a city. This is known debt, not a pattern. Do not copy these values into new files or new lines.
+A few Helm values files and the Talos files still contain the domain or a LAN address. This is known debt, not a pattern. Do not copy these values into new files or new lines.
 
-An Ingress host and an NFS server address take their private part from `components/private` (see "Conventions"). If a change needs one of the values above in any other place, stop and ask the owner. Do not choose a workaround on your own.
+The domain and the home network addresses come from `components/private` (see "Private values"). If a change needs a value that is not in that component, stop and ask the owner. Do not choose a workaround on your own.
 
 A hash is not protection: anyone can test a guessed email address against its hash. Do not commit a hash in place of the value.
 
@@ -75,13 +75,30 @@ Chart versions are pinned in `targetRevision` in `clusters/springfield/`.
 - **Images:** pin a tag. Do not use `latest`. For an image in Helm values, put a `# renovate: datasource=... depName=...` comment on the line above.
 - **Database:** CloudNativePG `Cluster` named `<app>-db`. The app reads credentials from the `<app>-db-app` Secret and connects to `<app>-db-rw`.
 - **Network policy:** `CiliumNetworkPolicy`, one per workload. A new app gets its policies in its first commit.
-- **Ingress, internal:** `Ingress` with `ingressClassName: traefik-internal` and host `<name>`, without the domain.
-- **Ingress, public:** Traefik `IngressRoute` with `ingressClassName: traefik-public` and host `<name>.<domain>`. An app is public only when the owner asks for it.
-- **Private values:** a kustomize directory with an `Ingress` or an NFS `PersistentVolume` lists `components/private` under `components`. Write the host without the domain and the NFS server as `server: NAS`. The component puts in the real values at build time. It changes each `Ingress` and each `PersistentVolume` of the directory and does not read the placeholder.
+- **Ingress, internal:** `Ingress` with `ingressClassName: traefik-internal` and host `<name>`, without the domain. For a Helm chart, disable the Ingress of the chart and write the `Ingress` in `<dir>/manifests`.
+- **Ingress, public:** Traefik `IngressRoute` with `ingressClassName: traefik-public` and ``Host(`<name>`)``, without the domain. An app is public only when the owner asks for it.
 - **SSO:** Authentik blueprint `apps/authentik/manifests/blueprint-<app>.yaml`, listed in `apps/authentik/values.yaml`. The client secret comes from the Authentik SOPS Secret.
 - **Least privilege:** give a new workload only the access it needs: network policy, SSO group, no extra mounts or permissions.
 
 Copy the structure of the nearest existing app, but not its private values (see "Private data"). Do not introduce a new pattern without the owner's approval.
+
+## Private values
+
+`components/private` holds the private values and puts them into the manifests when Argo CD builds a directory. A directory uses it with `components: [<path>/components/private]` in its `kustomization.yaml`.
+
+| File | Content |
+|---|---|
+| `private-values.sops.yaml` | The values, encrypted. A key name starts with its type: `domain_`, `ip_`, `lb_`, `cidr_` |
+| `hosts.yaml` | Short host names. The build extends each one to a full host, for a string that holds a host in the middle |
+| `kustomization.yaml` | The rules for every directory: the host of each `Ingress` and the server of each NFS `PersistentVolume` |
+| `check.sh` | The pre-commit check of Ingress hosts and NFS servers |
+
+- Write a placeholder in the manifest: the host without the domain (`host: paper`), `server: NAS`, `LB` for a load balancer address. A rule replaces the field, or one part of it, and does not read the placeholder.
+- A rule for one named object goes into `replacements` in the `kustomization.yaml` of its directory. Copy a rule from a directory with the same case: `apps/ghostfolio` for a URL in an env value, `apps/plex` for a load balancer address, `apps/authentik/manifests` for a Traefik route and a blueprint.
+- A name in `[name=...]` is a regular expression. Anchor it: `[name=^ROOT_URL$]`.
+- A config file or a script cannot take a rule. Read the value from an environment variable, and let a rule set the variable. Examples: `apps/glance`, `apps/nextcloud`.
+- Helm values cannot take a rule. Move the object into `<dir>/manifests`, or let the chart read an environment variable from a ConfigMap that a rule fills in. Example: `apps/kite`.
+- A new value needs the age key. If a change needs one, stop and ask the owner.
 
 ## Comments
 

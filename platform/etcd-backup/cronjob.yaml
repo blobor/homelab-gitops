@@ -44,7 +44,7 @@ spec:
                 - {name: backup, mountPath: /backup}
           containers:
             - name: ping                    # runs only after both init containers succeed; no ping => healthchecks DOWN
-              image: curlimages/curl:8.23.0
+              image: curlimages/curl:8.24.0
               command: [sh, -c, 'curl -fsS -m 10 --retry 5 -o /dev/null "$(cat /hc/url)"']
               securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
               volumeMounts:

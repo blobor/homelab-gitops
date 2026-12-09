@@ -5,32 +5,34 @@ metadata:
     annotations:
         config.kubernetes.io/local-config: "true"
 data:
-    domain_public: ENC[AES256_GCM,data:F7OiKs9mWduwmvaWSSg=,iv:MQp9ymdWBH0GoXDEUZz16JJRqE2GR13MAEwSYmYwv7M=,tag:vNJ2PNyEaVRJBXtO8jO+hQ==,type:str]
-    domain_private: ENC[AES256_GCM,data:E1yRvEE97a69ym24aSe4gt8gndQntA==,iv:M+TqU1ajxCa68228Gb5MDX5zrvYwYV8i5R6syrDGHaU=,tag:jpifqx+qPr/PVFPgiUeB8A==,type:str]
-    domain_zone: ENC[AES256_GCM,data:EVHzsMvgPNRI,iv:pQYXtqJkxnyfLvl1OHc4Ab6VIbRmKeYJAK9Vwg1wpHM=,tag:AZxdwEQKsz1skg9GuVF1TQ==,type:str]
-    ip_nas: ENC[AES256_GCM,data:XV1BJ0/BC9yAarss,iv:qk9QIEdhSVT2JqnM8srMDs7IlICERWXMWS9Vtqm/iHQ=,tag:UKLLrFSIz6Kc4Czsabzo5g==,type:str]
-    ip_router: ENC[AES256_GCM,data:w21XKY3RAu1h2g==,iv:3cJ58a2kJNHXrUKamc5Eg/WzoSuEUSvzoJeJUO8jAxk=,tag:Sx0JDkOnOSg7ds322PjGtg==,type:str]
-    ip_controlplane: ENC[AES256_GCM,data:Q+WLJOXKrNWODC8=,iv:rQ4ANuJCPxrUPLxUo9RDpSzQuXPs5f9xMAlwZZ1DYr4=,tag:ZXx8Fk3qhJSqQdmgUblFHw==,type:str]
-    lb_traefik_internal: ENC[AES256_GCM,data:cp/5IlJNvcOwZng=,iv:zuV9f6G4xFlfCVnDrckEpJJJ/FpxVMy9xRSljP1zIaI=,tag:TRc83D2fxrJlEQi2qQ0Cnw==,type:str]
-    lb_plex: ENC[AES256_GCM,data:xpGj6cLh/vjLgeI=,iv:Ima91kFtTE3adW+q8CR0YvoWDyaw82azbk5glICZ0og=,tag:mMlxk44By+X2vWFUBooc6Q==,type:str]
-    lb_transmission: ENC[AES256_GCM,data:Gt8t5qb6EPHS2b0=,iv:KzCV0JxNZ4MozS47Az+1D28lioyj2SbKUMBnXy+/FmA=,tag:gmu819ZrKta+2Z2tcKg+Bw==,type:str]
-    lb_unifi: ENC[AES256_GCM,data:23mK25S4Px/B+gE=,iv:b0FbkvEmD7bF5rqVt/RmKoqC39Yq7z8TMaRRO6b7yjU=,tag:W6hnxb3vJpnDSMR/zI8qlQ==,type:str]
-    lb_tailscale_relay: ENC[AES256_GCM,data:xBSExHfZPP5Fn+g=,iv:7SYt8F6vcF8n3BG3WmzGdc/KRjV1F3Gqc0iGz7ylzgg=,tag:e3NwhhV8jKzB3ys7hguinw==,type:str]
-    lb_pool_start: ENC[AES256_GCM,data:vWG0ijc5qY6kNvU=,iv:ID/agU/wZbeqI43lJyusw/Ur2ZVMecswmFmIWk0IWBE=,tag:G8+DaXHDxAQ0GyvQAYXrng==,type:str]
-    lb_pool_stop: ENC[AES256_GCM,data:X2zd5+LB1DQmCf4=,iv:moibruVN9VXDqUKqCcDkFzJ+8t1UUiNmeNIABiKamiE=,tag:MaLKgd5i6ViEg3mQs+BpHg==,type:str]
-    cidr_devices: ENC[AES256_GCM,data:AgSC2Fh7gXc3DT8qSQ==,iv:9yEDIm0f7NWvgfcPV3MjXyuH4kE37ZdmtwgYlU4pAK0=,tag:gCRagb6fPVuQl+nOzPlqbg==,type:str]
+    domain_public: ENC[AES256_GCM,data:+Qe55UEE5H3i9gYRSLw=,iv:o+Dee2BGood2qgImyWd1AnhSNf5dkXLRr0Mi25mE/00=,tag:N4xLkOuiwKfy/Wu2JjPagg==,type:str]
+    domain_private: ENC[AES256_GCM,data:gzrnou0zImh/FnclFiyK5eht0cSD1w==,iv:er25736VjREZqkESt3YHmAgUGr87dhi35n46iTXMc6c=,tag:l+SbF05lVnDMlOvHvt/w7A==,type:str]
+    domain_zone: ENC[AES256_GCM,data:I1FxQoOfhhKs,iv:S82qvbiaAtzxKvVPcH8HYvtL95edXPUefP5hjwSy3S8=,tag:HV74Ns5MP8/t2OH51FXYQg==,type:str]
+    ip_nas: ENC[AES256_GCM,data:2Yea9gmv6O0gpW33,iv:33wVssprHIayWYEEwQSkMxuRm3ZvV+bn+1LQFrcQpH8=,tag:EpW6m784/vA1Ri+TUCC4Kw==,type:str]
+    ip_router: ENC[AES256_GCM,data:gBpt9NVOmGgV1w==,iv:UN2EdSZs3nb/lHYewazMzfC6AXQCxyIsFIgHhsvE4ug=,tag:fQ4+xaWKfqWn5HfFVSRhhg==,type:str]
+    ip_controlplane: ENC[AES256_GCM,data:eP3LTnHRfQqJjdw=,iv:lZ+dPTMLyqTQ0j5Btcw2HzE1RenU1iVrKLrwu3KwtL4=,tag:hbEYT1OeMPcFjUFPx5jE1g==,type:str]
+    ip_kube_api: ENC[AES256_GCM,data:bP0G7CJ351JLhDs=,iv:lO7pZMG6luOzu18h1uxNzPyo/zGw65OLZKC380dVdh0=,tag:rFXMisK9HJdNVgrX6tjG3g==,type:str]
+    lb_traefik_internal: ENC[AES256_GCM,data:ALqtl3M65qZD3Mo=,iv:j0lwJdI+fZStDsI9md+9UWup5yZ+Y8hY/RXulMHE1WY=,tag:BlnblqUZCjaV+j0POJjcOw==,type:str]
+    lb_traefik_public: ENC[AES256_GCM,data:vpCafcAa5a5F1Ec=,iv:AvnU4xqs4Hdq/L/B7yCDanTCQQT6kWunHC01Gy5nCSI=,tag:VHbYXLcyWFpjKul2ZnFlqA==,type:str]
+    lb_plex: ENC[AES256_GCM,data:M1inh5XCiT6QozE=,iv:ejzOwCZwJsce29hQL4i0h77vpFPAm+UM6aiiQoMwsKM=,tag:9ejIw2TvGKroJWStMkzQJQ==,type:str]
+    lb_transmission: ENC[AES256_GCM,data:5YB+KqIMzK/p5Sk=,iv:lTiy6X2a9LzKg5VCOqp8d/m7HKAYHeiZxSVqdffEyEs=,tag:Stw8PQbTYZFa8OtATBYhGA==,type:str]
+    lb_unifi: ENC[AES256_GCM,data:1N7kyEKuziSl5Gk=,iv:LNm7efGMC5JASm3jdBwGRy2Rv0sPWWQy63ZEb2AHs3U=,tag:VdYgF4d9A12uIefa895m/Q==,type:str]
+    lb_tailscale_relay: ENC[AES256_GCM,data:DjQ1NKiY8zIrBmQ=,iv:fOfOnsjEsY076oj4P+VjOCPGI5R0MxT19bQkbjzrT+c=,tag:pWLJIcHId4Khd2zmpGi+Ag==,type:str]
+    lb_pool_start: ENC[AES256_GCM,data:K3fECwY3SfV6hdY=,iv:nPOpyN14dLn4vmn89B7AHrEz39Cop0VxvZdwClya7M0=,tag:/OefIvt6U/q0B0hQtPkVew==,type:str]
+    lb_pool_stop: ENC[AES256_GCM,data:taE91GtKIux2g0w=,iv:iGxGPWDTcfeiiMya4q40k+q/LsI/h/u2ry1b/Y0DPU8=,tag:o1IY97XwuxVRq/rFfu4Q3w==,type:str]
+    cidr_devices: ENC[AES256_GCM,data:dBqw5IR1LCvyQw/7lg==,iv:kUdW5f24h36/sXu0l6boGtxDIXvU4Tc1yhr1vh3pvec=,tag:vjUDUy1phCAYU1ZjugxjZA==,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBGRmo4WXVUQ2tCNjVRQ3Ez
-            R2ZsaXVyVW0wR05oTFZwN0lzVjBRb1R1NkJFClFPYU55U0VNVnZNZENRczBKMEx5
-            NllFL2RYVFNWOUlzWFlnWFdVRzlLWGcKLS0tIE9RVjF3cGZDWnNPR1d0alpLVS9v
-            NS9rN3JESzhtMGhCM0xwYlluQk44c2sKnDO1FvsfaD5qQfCt9R+lusoPGxPYM38G
-            14YD/YMfFNM53qTbp/FHeHUM8etdSLNOJGYwysHaZF8qz+sYwGC27A==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAwOVc0eTFGZ0ppRVhHd2xE
+            WHJGM0ZNYVdGeTI2V2c5MmZWZllXc0FlaEFzCitZTCsrNmg4c1RNaC9TL0Njeito
+            MUU3QTVEbEk1WnhNYUNjVmRvb2J1NGsKLS0tIFNYTitaelM1S2V4T3NyTGd4cjRa
+            aU5BSUZvd3l0a1NaUFRyQkUvemUyQ3cKblV2BM0uIVOTd+Frj+slqqGkCweCkyrY
+            2JBDrVsjXTT0IGWEobz2B8/v3olZpYaowfbLZMQb+95lfYDKxf3rOQ==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-09T10:13:21Z"
-    mac: ENC[AES256_GCM,data:mLaC1GFne51JHCE+rfJRe8uhqc1GuZ6ualnMHV71978VDnXlRmFVY8GQSb2EpURBsLh8R0AYX5FpARbr8QTnKpxUUVzxObMbxCd3JEQLNWTKesZcVXaih/C6fscw/vl1wdVDoMJvfKQPhMKt12uBThb6PLr/8tvVxHBxiawFJcI=,iv:awz1znV9kZk0SRtHCqt7RAet3Z/V+6UY2ubb/BC2N6g=,tag:cgaUNJGVJR2SloySVGlvmg==,type:str]
+    lastmodified: "2026-12-09T12:51:12Z"
+    mac: ENC[AES256_GCM,data:V4kec3AWDh2tUgTbB6XIDVhvjZtcQIO3Rnwla+GWTjFnGLeVx4SLJX/wEk3V4cqj0/jfywupGWF3n6f9utgq5Va4j+HluTwMSwOHr3Tq/KXy6S315yvSML9augfsDu5/6IBB5Fzu/XjrQnKwz2CryuiMcbHd98/NusISZYBiRr8=,iv:42CX45CdWaNqz2ErEM5+9pKYTXyvDIE9cPqjG/sZEHg=,tag:cBVw9jO8lILCsRKn0Hc5wQ==,type:str]
     version: 3.13.3

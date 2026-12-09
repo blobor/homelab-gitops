@@ -14,6 +14,10 @@ spec:
         valueFiles:
           - $values/platform/traefik/values-public.yaml
           - $values/platform/traefik/values-cloudflare.yaml
+        valuesObject:
+          service:
+            annotations:
+              lbipam.cilium.io/ips: LB
     - repoURL: https://github.com/blobor/homelab-gitops.git
       targetRevision: main
       ref: values

@@ -13,6 +13,15 @@ spec:
         releaseName: vm
         valueFiles:
           - $values/platform/monitoring/values.yaml
+        valuesObject:
+          grafana:
+            grafana.ini:
+              server:
+                root_url: https://grafana
+            ingress:
+              hosts: [grafana]
+              tls:
+                - hosts: [grafana]   # wildcard certificate from the Traefik TLSStore
     - repoURL: https://github.com/blobor/homelab-gitops.git
       targetRevision: main
       ref: values

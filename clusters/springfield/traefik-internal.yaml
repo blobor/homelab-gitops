@@ -13,6 +13,10 @@ spec:
         releaseName: traefik-internal
         valueFiles:
           - $values/platform/traefik/values-internal.yaml
+        valuesObject:
+          service:
+            annotations:
+              lbipam.cilium.io/ips: LB
         skipCrds: true   # CRDs come with traefik-public
     - repoURL: https://github.com/blobor/homelab-gitops.git
       targetRevision: main

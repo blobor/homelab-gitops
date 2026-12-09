@@ -13,6 +13,13 @@ spec:
         releaseName: argo-cd
         valueFiles:
           - $values/bootstrap/argocd-values.yaml
+        valuesObject:
+          global:
+            domain: argo
+          server:
+            ingress:
+              extraTls:
+                - hosts: [argo]   # wildcard certificate from the Traefik TLSStore
     - repoURL: https://github.com/blobor/homelab-gitops.git
       targetRevision: main
       ref: values

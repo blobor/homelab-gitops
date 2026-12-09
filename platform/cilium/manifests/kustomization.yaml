@@ -11,3 +11,13 @@ replacements:
       - select: {kind: CiliumClusterwideNetworkPolicy, name: deny-pods-to-nas}
         fieldPaths: [spec.egressDeny.0.toCIDR.0]
         options: {delimiter: "/", index: 0}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.lb_pool_start}
+    targets:
+      - select: {kind: CiliumLoadBalancerIPPool, name: lan}
+        fieldPaths:
+          - spec.blocks.0.start
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.lb_pool_stop}
+    targets:
+      - select: {kind: CiliumLoadBalancerIPPool, name: lan}
+        fieldPaths:
+          - spec.blocks.0.stop

@@ -22,3 +22,8 @@ replacements:
     targets:
       - select: {kind: Deployment, name: glance}
         fieldPaths: ["spec.template.spec.containers.[name=^glance$].env.[name=^DOMAIN_PUBLIC$].value"]
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.router}
+    targets:
+      - select: {kind: Deployment, name: glance}
+        fieldPaths:
+          - "spec.template.spec.containers.[name=^glance$].env.[name=^ROUTER_IP$].value"

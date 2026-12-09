@@ -22,7 +22,7 @@ spec:
           initContainers:
             - name: snapshot
               image: ghcr.io/siderolabs/talosctl:v1.14.7
-              args: [etcd, snapshot, /work/etcd.db, --nodes, [LAN address]]
+              args: [etcd, snapshot, /work/etcd.db, --nodes, NODE]
               securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
               volumeMounts:
                 - {name: talos-secrets, mountPath: /var/run/secrets/talos.dev}

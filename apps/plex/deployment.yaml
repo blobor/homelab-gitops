@@ -28,7 +28,7 @@ spec:
             - {name: TZ, value: Europe/Kyiv}
             - {name: PLEX_UID, value: "999"}     # owner of the config files
             - {name: PLEX_GID, value: "65537"}   # group media-ro on Loki: read access to the media share
-            - {name: ADVERTISE_IP, value: "https://[LAN address]:32400/"}
+            - {name: ADVERTISE_IP, value: "https://LB:32400/"}
           ports:
             - {name: pms, containerPort: 32400, protocol: TCP}
           readinessProbe:

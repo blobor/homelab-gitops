@@ -38,3 +38,8 @@ replacements:
       - select: {kind: Deployment, name: nextcloud}
         fieldPaths: ["spec.template.spec.containers.*.env.[name=^OIDC_DISCOVERY_URL$].value"]
         options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.lb_traefik_internal}
+    targets:
+      - select: {kind: Deployment, name: nextcloud}
+        fieldPaths:
+          - spec.template.spec.hostAliases.0.ip

@@ -4,7 +4,7 @@ kind: Service
 metadata:
   name: unifi-devices
   annotations:
-    lbipam.cilium.io/ips: [LAN address]
+    lbipam.cilium.io/ips: LB
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Local      # the IP moves with the pod; the device subnet stays the source (network policy)

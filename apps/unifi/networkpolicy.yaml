@@ -16,6 +16,6 @@ spec:
       toPorts:
         - ports: [{port: "8443", protocol: TCP}]
     # The devices. The Service unifi-devices uses externalTrafficPolicy: Local, so the source IP stays the device IP.
-    - fromCIDR: [[LAN subnet]]
+    - fromCIDR: [DEVICES]
       toPorts:
         - ports: [{port: "8080", protocol: TCP}, {port: "3478", protocol: UDP}]

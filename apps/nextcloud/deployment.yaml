@@ -17,7 +17,7 @@ spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
       hostAliases:                # the public DNS answer works only on tailnet devices, and the setup checks call this name
-        - {ip: [LAN address], hostnames: [drive]}
+        - {ip: LB, hostnames: [drive]}
       securityContext:
         runAsNonRoot: true
         runAsUser: 33

@@ -4,7 +4,7 @@ kind: Service
 metadata:
   name: tailscale-relay
   annotations:
-    lbipam.cilium.io/ips: [LAN address]
+    lbipam.cilium.io/ips: LB
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Local

@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: plex
   annotations:
-    lbipam.cilium.io/ips: [LAN address]
+    lbipam.cilium.io/ips: LB
 spec:
   type: LoadBalancer
   externalTrafficPolicy: Local      # Plex sees real client IPs (local vs remote)

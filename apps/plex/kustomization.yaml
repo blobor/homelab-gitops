@@ -10,3 +10,20 @@ resources:
   - networkpolicy.yaml
 components:
   - ../../components/private
+# A name in [name=...] is a regular expression, so each name is anchored.
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.lb_plex}
+    targets:
+      - select: {kind: Service, name: plex}
+        fieldPaths:
+          - metadata.annotations.lbipam\.cilium\.io/ips
+      - select: {kind: ConfigMap, name: private-hosts}
+        fieldPaths:
+          - data.plex-advertise
+        options: {delimiter: ":", index: 0}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.plex-advertise}
+    targets:
+      - select: {kind: Deployment, name: plex}
+        fieldPaths:
+          - "spec.template.spec.containers.[name=^plex$].env.[name=^ADVERTISE_IP$].value"
+        options: {delimiter: "/", index: 2}

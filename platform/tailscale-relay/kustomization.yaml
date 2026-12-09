@@ -11,3 +11,9 @@ generators:
   - secret-generator.yaml
 components:
   - ../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.lb_tailscale_relay}
+    targets:
+      - select: {kind: Service, name: tailscale-relay}
+        fieldPaths:
+          - metadata.annotations.lbipam\.cilium\.io/ips

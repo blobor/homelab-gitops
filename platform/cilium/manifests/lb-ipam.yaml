@@ -4,8 +4,8 @@ metadata:
   name: lan
 spec:
   blocks:
-    - start: [LAN address]
-      stop: [LAN address]
+    - start: START
+      stop: STOP
 ---
 # Answer ARP for those IPs from the worker (where the workloads run).
 apiVersion: cilium.io/v2alpha1

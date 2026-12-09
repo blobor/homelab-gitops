@@ -177,7 +177,7 @@ pages:
                   - title: Synology DSM
                     url: https://loki.${TAILNET_DOMAIN}
                   - title: MikroTik
-                    url: http://[LAN address]
+                    url: http://${ROUTER_IP}
                   - title: GitOps repo
                     url: https://github.com/blobor/homelab-gitops
               - title: Cloud

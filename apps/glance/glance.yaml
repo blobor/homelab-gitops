@@ -24,6 +24,7 @@ spec:
             - {name: TZ, value: Europe/Kyiv}
             - {name: DOMAIN_PRIVATE, value: DOMAIN}
             - {name: DOMAIN_PUBLIC, value: DOMAIN}
+            - {name: ROUTER_IP, value: ROUTER}
             - {name: TAILNET_DOMAIN, valueFrom: {secretKeyRef: {name: glance, key: tailnet-domain}}}
             - {name: WEATHER_LOCATION, valueFrom: {secretKeyRef: {name: glance, key: weather-location}}}
           ports:

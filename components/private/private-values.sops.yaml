@@ -5,22 +5,32 @@ metadata:
     annotations:
         config.kubernetes.io/local-config: "true"
 data:
-    domain_public: ENC[AES256_GCM,data:xaqq9aFOMfVB6lIT6y4=,iv:e0BfZFR7nz7uc5UajvymygpSIUeZ0wvvd84w8BzXEa4=,tag:b/a/3w4I09LbLKrsUhJDeA==,type:str]
-    domain_private: ENC[AES256_GCM,data:4cUjy2a64++6C3wfR8uhDuTITWLc+Q==,iv:GUk5pvCQroI+2098RIQl1oAtrwd2WkE5mNbyWUCDyWs=,tag:ctFJh9eKpfGCsBMqj8t5fg==,type:str]
-    zone: ENC[AES256_GCM,data:HDYZH7XRGw5R,iv:iDVRWuyVANz6HVbuUcePIeglkTtLH0S+SF2mJzNZ4ts=,tag:uci2tD41bSVENXjfngn5+Q==,type:str]
-    nas: ENC[AES256_GCM,data:/Lo7pIEWiDDydF0m,iv:p3m8mRhVcdLWZTl5Db4JQdVdZ48hm+ApceY7/oWOQTY=,tag:/6PMfvJuYqLpixvV1kwCpQ==,type:str]
+    domain_public: ENC[AES256_GCM,data:23imXbXCmQ2R16ZRPoM=,iv:JW9C57uaTC1VvGKfX+Ghdu3h02KfnmDIMEsHfF1pB6w=,tag:hD298wiP3H4rGrsMkVfVOA==,type:str]
+    domain_private: ENC[AES256_GCM,data:UoYeOgNmsy0CL4kzO4dudM+lELwdUA==,iv:IRSZnF6bftiNc4cwQZIJS2bChpTh2H5k7EVYRMbp/P4=,tag:aPpR/YruExYYtSusHKKiEA==,type:str]
+    zone: ENC[AES256_GCM,data:35ia57XNxxiQ,iv:dS3Lt7oHGiPPkxrlQwQtfHBbZS0XeQDdEW4ivj25Gn0=,tag:xom6oID+03H1U5RlHFTFeg==,type:str]
+    nas: ENC[AES256_GCM,data:HUj/EC0LksTjFGM5,iv:4AXx+QlmdS7MrbB8XUKuw6ks2K/oKcMJPON8xR8Dil4=,tag:yn0FFJG3zmLZfZrEvonPGg==,type:str]
+    router: ENC[AES256_GCM,data:gmFqYK7YQ9ndWw==,iv:bYCxhZcqA2wX2uMn13vIDG6cuZNdDdoFw83xpk7gxGw=,tag:vKgjrYe2IoSnYyuxfXSeJQ==,type:str]
+    lb_traefik_internal: ENC[AES256_GCM,data:QonP49u33pU8SlY=,iv:ZbxNItu1LjDoOk/kfXEgPHmWy/wlp0dSwo7fXXXLZag=,tag:6I+NeK0ihha4XJH4TTcu5Q==,type:str]
+    lb_plex: ENC[AES256_GCM,data:UrgF66bU3IkBUas=,iv:5fgCjeI2HaYxuli3ad1qtrTmn+ckgFl0ZqflpZk9HNs=,tag:dvDIRNx97kUuwrR1oT8OeA==,type:str]
+    lb_transmission: ENC[AES256_GCM,data:zE0nVdTWs/+SGvM=,iv:Ipd9xkuLsElK6tSuPoq4+2xeWk0j0mwYthjeZiUoKeA=,tag:NrWaydaDITWyiVvQUqdcNw==,type:str]
+    lb_unifi: ENC[AES256_GCM,data:Vi1mLoyMxzilIGM=,iv:gl1B2hMGVRdnmC7aVvrSNSjXx76RvWQUaBML5SYD6Dg=,tag:dpHYZk2m8wIMFihAFA1zKw==,type:str]
+    lb_tailscale_relay: ENC[AES256_GCM,data:6BNQ4j60jawItYY=,iv:suCKtnULp08Ben65Im5KIoPbgh/29Exh8cPTqsmZAzM=,tag:fyPj5dRZWgj2OpL9sLEtiA==,type:str]
+    net_devices: ENC[AES256_GCM,data:H8Ms+CKwUzxzAs2GEw==,iv:nhlIZP/bL0rsnyFEq6IdomGbpuVGQrZtnJFbyeMw850=,tag:8ftkh6pHIZMa3zR6mO55IQ==,type:str]
+    lb_pool_start: ENC[AES256_GCM,data:RVmZnQP3AF5GbAA=,iv:fI1UtunUvUuTZAuoLA93D9IptHWWGzrql63qOQg1VlE=,tag:ZjU0z+RvPS0OcZf/zRa9LQ==,type:str]
+    lb_pool_stop: ENC[AES256_GCM,data:3T60VYXh/hme+/w=,iv:9H7PlNsBqCud98L19/XPDSKDOuEBmL8g5O5ADD2CmQ8=,tag:XHSbFwKq9PKWi5qws8ERoQ==,type:str]
+    node_controlplane: ENC[AES256_GCM,data:Wj98iJ4NO6XvtEg=,iv:eNiFu5/7lgt8D/MBz8QYNYV66lhenA+nPDe7pSXY4PM=,tag:xse866JkFXUK+xAQIJCY0g==,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA4b3ZIcGRBRmxXQ1ZHaHpX
-            Y0EvZmdQcmtYcjF3dXl0eDBFbjdXd2dPaFVnCnJxMmpQbEIxV2RhT0FibEJBbHpJ
-            RVlXWXdlU1NLTGUyQkRBVThFQkNmcnMKLS0tIE0xUU16TUVxNEFGeEFrK2IwRHk5
-            NmpDMmxEamUyU21laVprZWxZZjhTbmsK1Z+Z39N1A++esj98XoaTg2IsCHLpUKsl
-            1qPRDGklc6mPLijV0sBTWiTLfJ1PakFnW5+Euqy98wXKlMc8x0gu+A==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA5K0tOZ1RoUGpCRWlrR0pH
+            dTJhamNtS3FJZGcxKytGSXh1UzRNRDBrUUdRCkI5SW5Qdm5GQlJYUFJKb0hFZ0ZQ
+            MWVwL0ZHZjRVaFN6eDdTWTNHVlU2a0EKLS0tIGhkZFBtTjg0eWdBQkdTTXhtOHpo
+            c0ZraWV5RUNlU1Z2RVd4VEE0V1RjSmMKAsidChlwguwRdUiADdynmrpeo0kwxRde
+            8uq9vHMLKGhewmxL9Qax4vFQd4xjNvtBmCzj8JQWdLzpECXjZG/clw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-09T09:33:14Z"
-    mac: ENC[AES256_GCM,data:V/bXqbpgh147lDJiEF+YcU42CevTSqdasGZtRb18rs/mJnN0xMeLa2o04VcXG9JqavdG/ggaa9NVjQJzYi3hm+bIMDjZbd7lf4qI0Q1kEL3vyOET0c/m39LFjXuRhY6xLtqoejUSwOC4+LcNHHiWcxQc/W9JcknHpUQHBjTLD2E=,iv:VUH2nqgKxji4ji/nLUBYUwHyx0x7GiuWho8g82lX92M=,tag:gkMxi1nBjBveSx5HFa47+A==,type:str]
+    lastmodified: "2026-12-09T10:08:45Z"
+    mac: ENC[AES256_GCM,data:t+HxXJr3rDKeiZDNilIBeVlfjNBnFcnpKJh8f37so5DxSO6IHev/QQMxmBDQ+532JpinCkMBKTHWeQbzuhIA6qRo9AWQB7f3t+ZrPCQTNh+lxqXcFijQzdDN1LzgFa1RRaqPFtZxXOY+kI1USdx5ov4M/eH6crz9plmp55vaoyA=,iv:QrWe3MglYUlr48aFkbTVLsRBdhVkJjJn9kl9K7I9Tuw=,tag:8rseLd2YNfNJjfPqIM9DBQ==,type:str]
     version: 3.13.3

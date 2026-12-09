@@ -9,3 +9,12 @@ resources:
   - networkpolicy.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.node_controlplane}
+    targets:
+      - select: {kind: VMStaticScrape, name: kube-etcd}
+        fieldPaths:
+          - spec.targetEndpoints.0.targets.0
+        options: {delimiter: ":", index: 0}

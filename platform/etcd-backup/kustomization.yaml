@@ -9,3 +9,10 @@ generators:
   - secret-generator.yaml
 components:
   - ../../components/private
+# A name in [name=...] is a regular expression, so each name is anchored.
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.node_controlplane}
+    targets:
+      - select: {kind: CronJob, name: etcd-snapshot}
+        fieldPaths:
+          - "spec.jobTemplate.spec.template.spec.initContainers.[name=^snapshot$].args.4"

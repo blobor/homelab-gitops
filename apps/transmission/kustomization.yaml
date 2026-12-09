@@ -22,3 +22,8 @@ replacements:
       - select: {kind: Deployment, name: transmission}
         fieldPaths: ["spec.template.spec.containers.[name=^transmission$].env.[name=^HOST_WHITELIST$].value"]
         options: {delimiter: ".", index: 99}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.lb_transmission}
+    targets:
+      - select: {kind: Service, name: transmission-peer}
+        fieldPaths:
+          - metadata.annotations.lbipam\.cilium\.io/ips

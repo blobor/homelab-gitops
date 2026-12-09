@@ -5,4 +5,4 @@ metadata:
 spec:
   jobName: kube-etcd
   targetEndpoints:
-    - targets: ["[LAN address]:2381"]
+    - targets: ["NODE:2381"]

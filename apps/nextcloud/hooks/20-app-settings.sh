@@ -2,7 +2,7 @@
 # Settings that Nextcloud keeps in its database. No failure here may stop the start.
 [ "$(basename "$(dirname "$0")")" = before-starting ] || exit 0
 occ() { php /var/www/html/occ "$@"; }
-discovery=https://auth.example.com/application/o/nextcloud/.well-known/openid-configuration
+discovery=$OIDC_DISCOVERY_URL
 
 # In maintenance mode occ does not load the commands of apps.
 if ! occ status --output=json 2>/dev/null | tail -n 1 \

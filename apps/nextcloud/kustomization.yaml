@@ -28,5 +28,13 @@ replacements:
   - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_private}
     targets:
       - select: {kind: Deployment, name: nextcloud}
-        fieldPaths: ["spec.template.spec.containers.*.env.[name=^OVERWRITECLIURL$].value", spec.template.spec.hostAliases.0.hostnames.0]
+        fieldPaths:
+          - "spec.template.spec.containers.*.env.[name=^OVERWRITECLIURL$].value"
+          - "spec.template.spec.containers.*.env.[name=^OFFICE_URL$].value"
+          - spec.template.spec.hostAliases.0.hostnames.0
         options: {delimiter: ".", index: 99}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.auth}
+    targets:
+      - select: {kind: Deployment, name: nextcloud}
+        fieldPaths: ["spec.template.spec.containers.*.env.[name=^OIDC_DISCOVERY_URL$].value"]
+        options: {delimiter: "/", index: 2}

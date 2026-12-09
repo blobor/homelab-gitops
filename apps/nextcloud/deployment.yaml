@@ -51,6 +51,8 @@ spec:
               valueFrom: {secretKeyRef: {name: nextcloud, key: EUROOFFICE_JWT_SECRET}}
             - {name: OVERWRITEPROTOCOL, value: https}
             - {name: OVERWRITECLIURL, value: "https://drive"}
+            - {name: OFFICE_URL, value: "https://office"}                 # read by hooks/cluster.config.php
+            - {name: OIDC_DISCOVERY_URL, value: "https://auth/application/o/nextcloud/.well-known/openid-configuration"}   # read by hooks/20-app-settings.sh
             - {name: TRUSTED_PROXIES, value: 10.244.0.0/16}
             # NC_<key> overrides the same key of config.php. Strings only: a boolean "false" reads as true.
             - name: NC_dbpassword                    # config.php keeps the password of the install day

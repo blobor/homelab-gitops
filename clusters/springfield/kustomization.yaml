@@ -35,6 +35,7 @@ resources:
   - tailnet-backends.yaml
   - tailscale-operator.yaml
   - tailscale-relay.yaml
+  - teslamate.yaml
   - traefik-internal.yaml
   - traefik-public.yaml
   - transcription.yaml

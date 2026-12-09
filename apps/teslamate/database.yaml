@@ -1,0 +1,40 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: teslamate-db
+spec:
+  instances: 2
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+  smartShutdownTimeout: 15        # clients with connection pools never disconnect; then fast shutdown
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-202612070809-standard-trixie
+  bootstrap:
+    initdb:
+      database: teslamate
+      owner: teslamate
+  managed:
+    roles:
+      # The migrations drop and create the cube and earthdistance extensions; earthdistance is not a trusted extension.
+      - name: teslamate
+        ensure: present
+        login: true
+        superuser: true
+      - name: teslamate_grafana
+        ensure: present
+        login: true
+        inRoles: [pg_read_all_data]
+        passwordSecret: {name: teslamate-grafana-db}
+  postgresql:
+    parameters:
+      max_slot_wal_keep_size: 2GB   # a replica that is down cannot fill the primary's volume
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: preferred     # with one instance down, writes go on without a sync standby
+  storage:
+    storageClass: local
+    size: 15Gi
+  resources:
+    requests: {cpu: 50m, memory: 256Mi}
+    limits: {memory: 1Gi}

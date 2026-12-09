@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: teslamate
+spec:
+  selector: {app: teslamate}
+  ports:
+    - {name: web, port: 4000, targetPort: web}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: teslamate-grafana
+spec:
+  selector: {app: teslamate-grafana}
+  ports:
+    - {name: web, port: 3000, targetPort: web}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: teslamate
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: teslamate-authentik@kubernetescrd
+spec:
+  ingressClassName: traefik-internal
+  tls:
+    - hosts: [tesla]
+  rules:
+    - host: tesla
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: teslamate, port: {name: web}}}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: teslamate-grafana
+spec:
+  ingressClassName: traefik-internal
+  tls:
+    - hosts: [tesla-grafana]
+  rules:
+    - host: tesla-grafana
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: teslamate-grafana, port: {name: web}}}}

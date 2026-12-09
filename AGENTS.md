@@ -99,6 +99,26 @@ Copy the structure of the nearest existing app, but not its private values (see 
 - `talos/gen-configs.sh` reads the address of the Kubernetes API from `private-values.sops.yaml` and puts it in place of `VIP`.
 - A new value needs the age key. If a change needs one, stop and ask the owner.
 
+## Service documentation
+
+Each service describes itself in a `README.md` in its own directory (`apps/<app>/`, `platform/<component>/`). The README tells a person what the YAML cannot: how the parts connect and why they are built so.
+
+- A new service gets its README in its first pull request.
+- A pull request that changes the architecture of a service also changes its README. Architecture: a component, an ingress or egress path, authentication, storage, backups, an external dependency. A version update is not a change of architecture.
+- Older services get a README one at a time, the complex ones first.
+
+Sections, in this order. Leave out a section that has no content.
+
+1. **Purpose.** One or two sentences.
+2. **Diagram.** A mermaid `flowchart`. A `subgraph` for each namespace and one for the internet, `[( )]` for a store of data, the protocol or the authentication as the label of an arrow, a dotted arrow for a part that does not exist yet.
+3. **Components.** A table: part, role, where its state is.
+4. **Trust boundaries.** Who can connect, where the egress goes, where the secrets are.
+5. **Backup and restore.** The steps of a restore.
+6. **Upgrades.** Only the steps that are not usual.
+7. **Decisions.** Three to five points: the decision and the reason.
+
+Do not write versions, sizes or resource values: they are in the YAML and a copy goes out of date. The rules of "Private data" apply: write a host without the domain (`tesla`), no addresses, no references to private notes.
+
 ## Comments
 
 Write comments in English. The default is no comment. Add one only for a line that looks wrong or surprising when read alone. The reason for a change goes into the commit message.

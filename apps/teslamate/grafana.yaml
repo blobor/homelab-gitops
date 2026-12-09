@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: teslamate-grafana
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: teslamate-grafana}
+  template:
+    metadata:
+      labels: {app: teslamate-grafana}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 472
+        runAsGroup: 0
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: grafana
+          image: teslamate/grafana:4.5.0
+          env:
+            - {name: DATABASE_HOST, value: teslamate-db-rw}
+            - {name: DATABASE_NAME, value: teslamate}
+            - name: DATABASE_USER
+              valueFrom: {secretKeyRef: {name: teslamate-grafana-db, key: username}}
+            - name: DATABASE_PASS
+              valueFrom: {secretKeyRef: {name: teslamate-grafana-db, key: password}}
+            - {name: GF_SERVER_ROOT_URL, value: "https://tesla-grafana"}
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom: {secretKeyRef: {name: teslamate, key: GRAFANA_ADMIN_PASSWORD}}
+            - {name: GF_AUTH_GENERIC_OAUTH_ENABLED, value: "true"}
+            - {name: GF_AUTH_GENERIC_OAUTH_NAME, value: Authentik}
+            - {name: GF_AUTH_GENERIC_OAUTH_CLIENT_ID, value: teslamate-grafana}
+            - {name: GF_AUTH_GENERIC_OAUTH_USE_PKCE, value: "true"}
+            - {name: GF_AUTH_GENERIC_OAUTH_SCOPES, value: openid email profile}
+            - {name: GF_AUTH_GENERIC_OAUTH_AUTH_URL, value: "https://auth/application/o/authorize/"}
+            - {name: GF_AUTH_GENERIC_OAUTH_TOKEN_URL, value: "https://auth/application/o/token/"}
+            - {name: GF_AUTH_GENERIC_OAUTH_API_URL, value: "https://auth/application/o/userinfo/"}
+            - {name: GF_AUTH_GENERIC_OAUTH_AUTO_LOGIN, value: "true"}
+            - {name: GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH, value: "'Editor'"}
+          ports:
+            - {name: web, containerPort: 3000}
+          startupProbe:
+            httpGet: {path: /api/health, port: web}
+            periodSeconds: 10
+            failureThreshold: 30
+          livenessProbe:
+            httpGet: {path: /api/health, port: web}
+            periodSeconds: 30
+          readinessProbe:
+            httpGet: {path: /api/health, port: web}
+            periodSeconds: 15
+          resources:
+            requests: {cpu: 20m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/grafana}
+      volumes:
+        # Dashboards come from the image and users from Authentik, so nothing here needs a backup.
+        - {name: data, emptyDir: {}}

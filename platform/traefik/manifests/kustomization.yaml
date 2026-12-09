@@ -6,3 +6,18 @@ resources:
   - tlsstore.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_public}
+    targets:
+      - select: {kind: Certificate, name: wildcard-home}
+        fieldPaths: [spec.dnsNames.0]
+      - select: {kind: Certificate, name: wildcard-home}
+        fieldPaths: [spec.dnsNames.1]
+        options: {delimiter: ".", index: 99}
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_private}
+    targets:
+      - select: {kind: Certificate, name: wildcard-private}
+        fieldPaths: [spec.dnsNames.*]
+        options: {delimiter: ".", index: 99}

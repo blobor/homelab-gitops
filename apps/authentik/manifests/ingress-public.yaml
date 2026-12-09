@@ -1,4 +1,4 @@
-# auth.example.com via Cloudflare: login and OIDC flows only, the admin interface stays on auth.private.
+# Public host of Authentik via Cloudflare: login and OIDC flows only, the admin interface stays on the internal host.
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
@@ -7,7 +7,7 @@ spec:
   ingressClassName: traefik-public
   entryPoints: [websecure]
   routes:
-    - match: Host(`auth.example.com`) && !PathPrefix(`/if/admin`)
+    - match: Host(`auth`) && !PathPrefix(`/if/admin`)
       kind: Rule
       services:
         - name: authentik-server

@@ -4,3 +4,10 @@ resources:
   - clusterissuers.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.zone}
+    targets:
+      - select: {kind: ClusterIssuer}
+        fieldPaths: [spec.acme.solvers.*.selector.dnsZones.0]

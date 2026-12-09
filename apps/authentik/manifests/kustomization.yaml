@@ -15,3 +15,9 @@ generators:
   - secret-generator.yaml
 components:
   - ../../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.auth}
+    targets:
+      - select: {kind: IngressRoute, name: authentik-public}
+        fieldPaths: [spec.routes.0.match]
+        options: {delimiter: "`", index: 1}

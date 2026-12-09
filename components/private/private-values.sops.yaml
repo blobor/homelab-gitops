@@ -5,21 +5,22 @@ metadata:
     annotations:
         config.kubernetes.io/local-config: "true"
 data:
-    domain_public: ENC[AES256_GCM,data:advllmR0Ls9kSVHV4q0=,iv:n6aygYsLeq/NaVRk4yoo2IlLOSBSQ9ccL3jyTk4MkjY=,tag:+WQ8JlBiDAa9qCRJEAArWA==,type:str]
-    domain_private: ENC[AES256_GCM,data:CwfbVUebU/tHx06CC7bmp3kjn6pdiA==,iv:Tg/17XR77HqakAJdYagAD+a8Qb/OZuQU6405eYmR4QY=,tag:Ku2AhffhqU8qNDh3o3N36Q==,type:str]
-    nas: ENC[AES256_GCM,data:1wrOAIFhZps8G/Gd,iv:Ny3rvgqGz/j7G5jWD3v5m5ghOSsHhJESzrA4lm+Fs+w=,tag:QjIvfMT/+hjDVY2tvHukbw==,type:str]
+    domain_public: ENC[AES256_GCM,data:xaqq9aFOMfVB6lIT6y4=,iv:e0BfZFR7nz7uc5UajvymygpSIUeZ0wvvd84w8BzXEa4=,tag:b/a/3w4I09LbLKrsUhJDeA==,type:str]
+    domain_private: ENC[AES256_GCM,data:4cUjy2a64++6C3wfR8uhDuTITWLc+Q==,iv:GUk5pvCQroI+2098RIQl1oAtrwd2WkE5mNbyWUCDyWs=,tag:ctFJh9eKpfGCsBMqj8t5fg==,type:str]
+    zone: ENC[AES256_GCM,data:HDYZH7XRGw5R,iv:iDVRWuyVANz6HVbuUcePIeglkTtLH0S+SF2mJzNZ4ts=,tag:uci2tD41bSVENXjfngn5+Q==,type:str]
+    nas: ENC[AES256_GCM,data:/Lo7pIEWiDDydF0m,iv:p3m8mRhVcdLWZTl5Db4JQdVdZ48hm+ApceY7/oWOQTY=,tag:/6PMfvJuYqLpixvV1kwCpQ==,type:str]
 sops:
     age:
         - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
-            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBNbCtxV0pqRDE0bEpRd1U1
-            b3NLSkVjV1dSUktlU3c0YkJPMmF5QmJ0elQwCi9jWWFZZnJUT2s3SmJINVprcXl1
-            OUlTaDh2dEdGV00yT0M0R3E0YTVHRG8KLS0tIGN0RW9LVS9OQnFKVmE0RUhydkNQ
-            dXBZQjdSRWZwSHJuYVl3cjR6a044YVUK2tYCXPyJ87JsT5JWER6UW+iJuhrm6E0t
-            +q0vxcmK2SEQnDYWCCmyjYzfIcH9RuE9dPxPO7RV1mhwb0hU5mTg7w==
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA4b3ZIcGRBRmxXQ1ZHaHpX
+            Y0EvZmdQcmtYcjF3dXl0eDBFbjdXd2dPaFVnCnJxMmpQbEIxV2RhT0FibEJBbHpJ
+            RVlXWXdlU1NLTGUyQkRBVThFQkNmcnMKLS0tIE0xUU16TUVxNEFGeEFrK2IwRHk5
+            NmpDMmxEamUyU21laVprZWxZZjhTbmsK1Z+Z39N1A++esj98XoaTg2IsCHLpUKsl
+            1qPRDGklc6mPLijV0sBTWiTLfJ1PakFnW5+Euqy98wXKlMc8x0gu+A==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-08T15:00:52Z"
-    mac: ENC[AES256_GCM,data:661oHxFn54AOZxMPygGpnaLuPWsBTcY+0rrgVu1CNfetxRewybp33ByTS93RQLr3vAHfl2JGYL6R3ZC6gVEWMipXW+D50abDULu5aj0qXAZ/hCwBuFrvESsRiw8Y3TjFVXjYr9SlraoLEMBnqpKZeP5asPnbwDwPaxXRPFktpys=,iv:i9SHf33uVYHB+cEewY6rduXqzed9xK+qy9q4XTZcHcE=,tag:lDlhFDAkiIQTwFsS0gxN7w==,type:str]
+    lastmodified: "2026-12-09T09:33:14Z"
+    mac: ENC[AES256_GCM,data:V/bXqbpgh147lDJiEF+YcU42CevTSqdasGZtRb18rs/mJnN0xMeLa2o04VcXG9JqavdG/ggaa9NVjQJzYi3hm+bIMDjZbd7lf4qI0Q1kEL3vyOET0c/m39LFjXuRhY6xLtqoejUSwOC4+LcNHHiWcxQc/W9JcknHpUQHBjTLD2E=,iv:VUH2nqgKxji4ji/nLUBYUwHyx0x7GiuWho8g82lX92M=,tag:gkMxi1nBjBveSx5HFa47+A==,type:str]
     version: 3.13.3

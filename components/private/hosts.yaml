@@ -1,0 +1,13 @@
+# Short host names that the rules in kustomization.yaml extend to full hosts.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: private-hosts
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  auth: auth
+  photos: photos
+  tv: tv
+  office: office
+  drive: drive

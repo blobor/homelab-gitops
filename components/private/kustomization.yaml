@@ -1,18 +1,28 @@
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
+resources:
+  - hosts.yaml
 generators:
   - secret-generator.yaml
+# Rules for every directory. A rule for one named object is in the kustomization.yaml of its directory.
 replacements:
+  # An index past the last part appends the value.
   - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_private}
     targets:
       - select: {kind: Ingress}
         reject: [{name: home-assistant-public}]
         fieldPaths: [spec.rules.*.host, spec.tls.*.hosts.*]
-        options: {delimiter: ".", index: 99}   # an index past the last part appends the value
+        options: {delimiter: ".", index: 99}
+      - select: {kind: ConfigMap, name: private-hosts}
+        fieldPaths: [data.office, data.drive]
+        options: {delimiter: ".", index: 99}
   - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_public}
     targets:
       - select: {kind: Ingress, name: home-assistant-public}
         fieldPaths: [spec.rules.*.host, spec.tls.*.hosts.*]
+        options: {delimiter: ".", index: 99}
+      - select: {kind: ConfigMap, name: private-hosts}
+        fieldPaths: [data.auth, data.photos, data.tv]
         options: {delimiter: ".", index: 99}
   - source: {kind: ConfigMap, name: private-values, fieldPath: data.nas}
     targets:

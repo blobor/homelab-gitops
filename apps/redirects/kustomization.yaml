@@ -3,3 +3,11 @@ kind: Kustomization
 namespace: redirects
 resources:
   - plex.yaml
+components:
+  - ../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.tv}
+    targets:
+      - select: {kind: IngressRoute, name: tv}
+        fieldPaths: [spec.routes.0.match]
+        options: {delimiter: "`", index: 1}

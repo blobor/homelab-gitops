@@ -1,4 +1,4 @@
-# tv.example.com → Plex web app (Plex itself is reached directly on 32400, not through Traefik).
+# tv → Plex web app (Plex itself is reached directly on 32400, not through Traefik).
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
@@ -17,7 +17,7 @@ spec:
   ingressClassName: traefik-public
   entryPoints: [websecure]
   routes:
-    - match: Host(`tv.example.com`)
+    - match: Host(`tv`)
       kind: Rule
       middlewares:
         - name: plex-web

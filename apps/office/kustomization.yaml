@@ -11,3 +11,14 @@ generators:
   - secret-generator.yaml
 components:
   - ../../components/private
+replacements:
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.office}
+    targets:
+      - select: {kind: IngressRoute, name: office-pages}
+        fieldPaths: [spec.routes.0.match]
+        options: {delimiter: "`", index: 1}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.drive}
+    targets:
+      - select: {kind: Middleware, name: to-nextcloud}
+        fieldPaths: [spec.redirectRegex.replacement]
+        options: {delimiter: "/", index: 2}

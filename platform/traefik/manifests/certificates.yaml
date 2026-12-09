@@ -9,8 +9,8 @@ spec:
     kind: ClusterIssuer
     name: letsencrypt-prod
   dnsNames:
-    - example.com
-    - "*.example.com"
+    - DOMAIN
+    - "*"
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -22,5 +22,5 @@ spec:
     kind: ClusterIssuer
     name: letsencrypt-prod
   dnsNames:
-    - "*.example.com"
-    - "*.pve.example.com"       # per-node Proxmox UI; a wildcard covers one label only
+    - "*"
+    - "*.pve"       # per-node Proxmox UI; a wildcard covers one label only

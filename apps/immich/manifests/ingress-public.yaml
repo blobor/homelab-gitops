@@ -6,7 +6,7 @@ spec:
   ingressClassName: traefik-public
   entryPoints: [websecure]
   routes:
-    - match: Host(`photos.example.com`)
+    - match: Host(`photos`)
       kind: Rule
       services:
         - name: immich-server

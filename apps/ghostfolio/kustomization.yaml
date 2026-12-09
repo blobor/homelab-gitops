@@ -11,3 +11,5 @@ resources:
   - inzhur-sync.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../components/private

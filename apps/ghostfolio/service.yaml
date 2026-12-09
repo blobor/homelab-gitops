@@ -14,9 +14,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [money.example.com]
+    - hosts: [money]
   rules:
-    - host: money.example.com
+    - host: money
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: ghostfolio, port: {name: web}}}}

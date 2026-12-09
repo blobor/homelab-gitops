@@ -29,9 +29,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [sync.example.com]
+    - hosts: [sync]
   rules:
-    - host: sync.example.com
+    - host: sync
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: syncthing-gui, port: {name: gui}}}}

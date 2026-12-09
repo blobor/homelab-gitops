@@ -1,4 +1,4 @@
-# <node>.pve.example.com → Traefik internal → Tailscale egress proxy → pve-<node>:8006 (tailnet devices outside the cluster).
+# <node>.pve → Traefik internal → Tailscale egress proxy → pve-<node>:8006 (tailnet devices outside the cluster).
 # One Service + Ingress per node of the PVE cluster `planet-express`: bender, zoidberg.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -7,9 +7,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [bender.pve.example.com]
+    - hosts: [bender.pve]
   rules:
-    - host: bender.pve.example.com
+    - host: bender.pve
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: proxmox-bender, port: {name: web}}}}
@@ -21,9 +21,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [zoidberg.pve.example.com]
+    - hosts: [zoidberg.pve]
   rules:
-    - host: zoidberg.pve.example.com
+    - host: zoidberg.pve
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: proxmox-zoidberg, port: {name: web}}}}

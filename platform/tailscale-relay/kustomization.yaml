@@ -9,3 +9,5 @@ resources:
   - backup.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../components/private

@@ -6,3 +6,5 @@ resources:
   - proxmox.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../components/private

@@ -40,9 +40,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [unifi.example.com]
+    - hosts: [unifi]
   rules:
-    - host: unifi.example.com
+    - host: unifi
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: unifi-ui, port: {name: ui}}}}

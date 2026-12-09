@@ -14,9 +14,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [transcribe.example.com]
+    - hosts: [transcribe]
   rules:
-    - host: transcribe.example.com
+    - host: transcribe
       http:
         # Only these paths: the OVMS API key does not protect /v1/config, /v2 or /metrics.
         paths:

@@ -6,8 +6,14 @@ replacements:
   - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_private}
     targets:
       - select: {kind: Ingress}
+        reject: [{name: home-assistant-public}]
         fieldPaths: [spec.rules.*.host, spec.tls.*.hosts.*]
         options: {delimiter: ".", index: 99}   # an index past the last part appends the value
+  - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_public}
+    targets:
+      - select: {kind: Ingress, name: home-assistant-public}
+        fieldPaths: [spec.rules.*.host, spec.tls.*.hosts.*]
+        options: {delimiter: ".", index: 99}
   - source: {kind: ConfigMap, name: private-values, fieldPath: data.nas}
     targets:
       - select: {kind: PersistentVolume}

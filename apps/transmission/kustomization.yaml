@@ -13,3 +13,5 @@ configMapGenerator:
     files: [cleanup.py]
 generators:
   - secret-generator.yaml
+components:
+  - ../../components/private

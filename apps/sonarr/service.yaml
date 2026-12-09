@@ -14,9 +14,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [sonarr.example.com]
+    - hosts: [sonarr]
   rules:
-    - host: sonarr.example.com
+    - host: sonarr
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: sonarr, port: {name: web}}}}

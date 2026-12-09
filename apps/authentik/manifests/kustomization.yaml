@@ -13,3 +13,5 @@ resources:
   - blueprint-nextcloud.yaml
 generators:
   - secret-generator.yaml
+components:
+  - ../../../components/private

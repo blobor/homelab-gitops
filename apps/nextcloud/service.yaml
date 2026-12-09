@@ -14,9 +14,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [drive.example.com]
+    - hosts: [drive]
   rules:
-    - host: drive.example.com
+    - host: drive
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: nextcloud, port: {name: http}}}}

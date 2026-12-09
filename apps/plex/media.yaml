@@ -1,3 +1,24 @@
+# Media share on Loki, read-only. Each library folder is mounted with subPath
+# at /mnt/<folder>: the folder paths of the Plex libraries.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: plex-media
+spec:
+  capacity:
+    storage: 1Ti
+  accessModes: [ReadOnlyMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions: [nfsvers=4.1, hard, noatime]
+  nfs:
+    server: NAS
+    path: /volume1/media
+    readOnly: true
+  claimRef:
+    namespace: plex
+    name: media
+---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:

@@ -14,9 +14,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [radarr.example.com]
+    - hosts: [radarr]
   rules:
-    - host: radarr.example.com
+    - host: radarr
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: radarr, port: {name: web}}}}

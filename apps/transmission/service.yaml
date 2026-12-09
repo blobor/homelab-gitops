@@ -29,9 +29,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [dl.example.com]
+    - hosts: [dl]
   rules:
-    - host: dl.example.com
+    - host: dl
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: transmission-web, port: {name: web}}}}

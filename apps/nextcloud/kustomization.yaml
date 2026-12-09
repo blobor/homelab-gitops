@@ -21,3 +21,5 @@ configMapGenerator:
   - name: nextcloud-apache
     files:
       - apache/zz-cluster.conf
+components:
+  - ../../components/private

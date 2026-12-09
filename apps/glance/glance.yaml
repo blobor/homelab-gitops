@@ -57,9 +57,9 @@ metadata:
 spec:
   ingressClassName: traefik-internal
   tls:
-    - hosts: [glance.example.com]
+    - hosts: [glance]
   rules:
-    - host: glance.example.com
+    - host: glance
       http:
         paths:
           - {path: /, pathType: Prefix, backend: {service: {name: glance, port: {name: http}}}}

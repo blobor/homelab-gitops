@@ -14,6 +14,9 @@ resources:
   - blueprint-nextcloud.yaml
   - blueprint-teslamate.yaml
   - ingress-teslamate-outpost.yaml
+  - blueprint-maintainerr.yaml
+  - blueprint-outpost.yaml
+  - ingress-maintainerr-outpost.yaml
 generators:
   - secret-generator.yaml
 components:
@@ -82,4 +85,11 @@ replacements:
         fieldPaths:
           - 'data.teslamate\.yaml.entries.[id=^grafana_provider$].attrs.redirect_uris.0.url'
           - 'data.teslamate\.yaml.entries.[id=^grafana_application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.maintainerr}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprint-maintainerr}
+        fieldPaths:
+          - 'data.maintainerr\.yaml.entries.[id=^provider$].attrs.external_host'
+          - 'data.maintainerr\.yaml.entries.[id=^application$].attrs.meta_launch_url'
         options: {delimiter: "/", index: 2}

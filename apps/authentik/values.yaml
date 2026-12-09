@@ -22,7 +22,7 @@ global:
       valueFrom: {secretKeyRef: {name: authentik-secrets, key: nextcloud-client-secret}}
 
 blueprints:
-  configMaps: [authentik-blueprints, authentik-blueprint-ghostfolio, authentik-blueprint-kite, authentik-blueprint-paperless, authentik-blueprint-nextcloud, authentik-blueprint-teslamate]
+  configMaps: [authentik-blueprints, authentik-blueprint-ghostfolio, authentik-blueprint-kite, authentik-blueprint-paperless, authentik-blueprint-nextcloud, authentik-blueprint-teslamate, authentik-blueprint-maintainerr, authentik-blueprint-outpost]
 
 authentik:
   postgresql:

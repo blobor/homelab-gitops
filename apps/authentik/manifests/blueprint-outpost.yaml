@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: authentik-blueprint-outpost
+data:
+  outpost.yaml: |
+    version: 1
+    metadata:
+      name: outpost
+    entries:
+      # The forward-auth providers live in the blueprints of their apps. Apply those first, so that each !Find below has its provider.
+      - model: authentik_blueprints.metaapplyblueprint
+        attrs:
+          identifiers: {name: teslamate}
+      - model: authentik_blueprints.metaapplyblueprint
+        attrs:
+          identifiers: {name: maintainerr}
+      # This list replaces the providers of the embedded outpost. Add each new forward-auth provider here.
+      - model: authentik_outposts.outpost
+        identifiers: {managed: goauthentik.io/outposts/embedded}
+        attrs:
+          providers:
+            - !Find [authentik_providers_proxy.proxyprovider, [name, teslamate]]
+            - !Find [authentik_providers_proxy.proxyprovider, [name, maintainerr]]

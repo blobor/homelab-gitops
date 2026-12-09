@@ -33,12 +33,6 @@ data:
           group: !KeyOf group
         attrs:
           order: 0
-      # This list replaces the providers of the embedded outpost. Add each new forward-auth provider here.
-      - model: authentik_outposts.outpost
-        identifiers: {managed: goauthentik.io/outposts/embedded}
-        attrs:
-          providers:
-            - !KeyOf ui_provider
       - model: authentik_providers_oauth2.oauth2provider
         id: grafana_provider
         identifiers: {name: teslamate-grafana}

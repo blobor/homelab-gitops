@@ -17,4 +17,5 @@ data:
   photos-private: photos
   tesla: tesla
   tesla-grafana: tesla-grafana
+  maintainerr: maintainerr
   plex-advertise: LB:32400

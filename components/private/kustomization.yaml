@@ -14,7 +14,7 @@ replacements:
         fieldPaths: [spec.rules.*.host, spec.tls.*.hosts.*]
         options: {delimiter: ".", index: 99}
       - select: {kind: ConfigMap, name: private-hosts}
-        fieldPaths: [data.drive, data.k8s, data.money, data.office, data.paper, data.photos-private, data.tesla, data.tesla-grafana]
+        fieldPaths: [data.drive, data.k8s, data.money, data.office, data.paper, data.photos-private, data.tesla, data.tesla-grafana, data.maintainerr]
         options: {delimiter: ".", index: 99}
   - source: {kind: ConfigMap, name: private-values, fieldPath: data.domain_public}
     targets:

@@ -1,0 +1,14 @@
+# The forward-auth callback path on the Maintainerr host. An Ingress can only point at a Service in its own namespace.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: maintainerr-outpost
+spec:
+  ingressClassName: traefik-internal
+  tls:
+    - hosts: [maintainerr]
+  rules:
+    - host: maintainerr
+      http:
+        paths:
+          - {path: /outpost.goauthentik.io, pathType: Prefix, backend: {service: {name: authentik-server, port: {number: 80}}}}

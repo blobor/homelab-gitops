@@ -1,0 +1,11 @@
+# The SQLite database with the rules and the settings.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: maintainerr-config
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: synology-iscsi
+  resources:
+    requests:
+      storage: 1Gi

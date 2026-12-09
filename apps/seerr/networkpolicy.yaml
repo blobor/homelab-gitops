@@ -13,5 +13,8 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: glance
             app: glance
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: maintainerr
+            app: maintainerr
       toPorts:
         - ports: [{port: "5055", protocol: TCP}]

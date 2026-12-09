@@ -17,6 +17,7 @@ resources:
   - kite.yaml
   - kubelet-serving-cert-approver.yaml
   - lvm-localpv.yaml
+  - maintainerr.yaml
   - metrics-server.yaml
   - monitoring.yaml
   - nextcloud.yaml

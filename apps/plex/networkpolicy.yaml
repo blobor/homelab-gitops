@@ -23,5 +23,8 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: radarr
             app: radarr
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: maintainerr
+            app: maintainerr
       toPorts:
         - ports: [{port: "32400", protocol: TCP}]

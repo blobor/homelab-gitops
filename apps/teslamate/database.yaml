@@ -15,11 +15,11 @@ spec:
       owner: teslamate
   managed:
     roles:
-      # The migrations drop and create the cube and earthdistance extensions; earthdistance is not a trusted extension.
+      # Set superuser to true for the first start of a release that changes the cube or earthdistance extension: earthdistance is not a trusted extension.
       - name: teslamate
         ensure: present
         login: true
-        superuser: true
+        superuser: false
       - name: teslamate_grafana
         ensure: present
         login: true

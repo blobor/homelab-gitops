@@ -15,4 +15,6 @@ data:
   office: office
   paper: paper
   photos-private: photos
+  tesla: tesla
+  tesla-grafana: tesla-grafana
   plex-advertise: LB:32400

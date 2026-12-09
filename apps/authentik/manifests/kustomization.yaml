@@ -12,6 +12,8 @@ resources:
   - blueprint-kite.yaml
   - blueprint-paperless.yaml
   - blueprint-nextcloud.yaml
+  - blueprint-teslamate.yaml
+  - ingress-teslamate-outpost.yaml
 generators:
   - secret-generator.yaml
 components:
@@ -66,4 +68,18 @@ replacements:
         fieldPaths:
           - 'data.paperless\.yaml.entries.[model=^authentik_providers_oauth2.oauth2provider$].attrs.redirect_uris.0.url'
           - 'data.paperless\.yaml.entries.[model=^authentik_core.application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.tesla}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprint-teslamate}
+        fieldPaths:
+          - 'data.teslamate\.yaml.entries.[id=^ui_provider$].attrs.external_host'
+          - 'data.teslamate\.yaml.entries.[id=^ui_application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.tesla-grafana}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprint-teslamate}
+        fieldPaths:
+          - 'data.teslamate\.yaml.entries.[id=^grafana_provider$].attrs.redirect_uris.0.url'
+          - 'data.teslamate\.yaml.entries.[id=^grafana_application$].attrs.meta_launch_url'
         options: {delimiter: "/", index: 2}

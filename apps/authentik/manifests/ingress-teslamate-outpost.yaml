@@ -1,0 +1,14 @@
+# The forward-auth callback path on the TeslaMate host. An Ingress can only point at a Service in its own namespace.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: teslamate-outpost
+spec:
+  ingressClassName: traefik-internal
+  tls:
+    - hosts: [tesla]
+  rules:
+    - host: tesla
+      http:
+        paths:
+          - {path: /outpost.goauthentik.io, pathType: Prefix, backend: {service: {name: authentik-server, port: {number: 80}}}}

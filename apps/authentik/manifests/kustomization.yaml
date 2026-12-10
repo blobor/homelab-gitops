@@ -17,6 +17,7 @@ resources:
   - blueprint-maintainerr.yaml
   - blueprint-outpost.yaml
   - ingress-maintainerr-outpost.yaml
+  - blueprint-cleanuparr.yaml
 generators:
   - secret-generator.yaml
 components:
@@ -92,4 +93,12 @@ replacements:
         fieldPaths:
           - 'data.maintainerr\.yaml.entries.[id=^provider$].attrs.external_host'
           - 'data.maintainerr\.yaml.entries.[id=^application$].attrs.meta_launch_url'
+        options: {delimiter: "/", index: 2}
+  - source: {kind: ConfigMap, name: private-hosts, fieldPath: data.cleanuparr}
+    targets:
+      - select: {kind: ConfigMap, name: authentik-blueprint-cleanuparr}
+        fieldPaths:
+          - 'data.cleanuparr\.yaml.entries.[id=^provider$].attrs.redirect_uris.0.url'
+          - 'data.cleanuparr\.yaml.entries.[id=^provider$].attrs.redirect_uris.1.url'
+          - 'data.cleanuparr\.yaml.entries.[id=^application$].attrs.meta_launch_url'
         options: {delimiter: "/", index: 2}

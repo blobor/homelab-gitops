@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: authentik-blueprint-cleanuparr
+data:
+  cleanuparr.yaml: |
+    version: 1
+    metadata:
+      name: cleanuparr
+    entries:
+      - model: authentik_core.group
+        id: group
+        identifiers: {name: cleanuparr-users}
+      - model: authentik_providers_oauth2.oauth2provider
+        id: provider
+        identifiers: {name: cleanuparr}
+        attrs:
+          authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+          client_type: public
+          client_id: cleanuparr
+          grant_types: [authorization_code, refresh_token]
+          signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+          redirect_uris:
+            - {matching_mode: strict, url: "https://cleanuparr/api/auth/oidc/callback"}
+            - {matching_mode: strict, url: "https://cleanuparr/api/account/oidc/link/callback"}
+          property_mappings:
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+      - model: authentik_core.application
+        id: application
+        identifiers: {slug: cleanuparr}
+        attrs:
+          name: Cleanuparr
+          provider: !KeyOf provider
+          meta_launch_url: https://cleanuparr
+      # Only group members can log in.
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf application
+          group: !KeyOf group
+        attrs:
+          order: 0

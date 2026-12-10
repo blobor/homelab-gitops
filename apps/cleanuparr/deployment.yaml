@@ -18,6 +18,7 @@ spec:
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
+        supplementalGroups: [65537]        # group media-ro on Loki: read access to the media share
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: cleanuparr

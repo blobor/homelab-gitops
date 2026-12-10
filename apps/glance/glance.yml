@@ -92,6 +92,10 @@ pages:
                 url: https://maintainerr.${DOMAIN_PRIVATE}
                 check-url: http://maintainerr.maintainerr.svc.cluster.local:6246/api/health/ready
                 icon: di:maintainerr
+              - title: Cleanuparr
+                url: https://cleanuparr.${DOMAIN_PRIVATE}
+                check-url: http://cleanuparr.cleanuparr.svc.cluster.local:11011/health
+                icon: di:cleanuparr.png
               - title: Syncthing
                 url: https://sync.${DOMAIN_PRIVATE}
                 check-url: http://syncthing-gui.syncthing.svc.cluster.local:8384/rest/noauth/health

@@ -20,9 +20,6 @@ spec:
             k8s:io.kubernetes.pod.namespace: radarr
             app: radarr
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: transmission
-            app: transmission-cleanup
-        - matchLabels:
             k8s:io.kubernetes.pod.namespace: cleanuparr
             app: cleanuparr
       toPorts:

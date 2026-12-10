@@ -44,8 +44,8 @@ flowchart LR
   mt -->|delete, unmonitor| rd
   mt -->|delete, unmonitor| sn
   mt -->|request state| sr
-  rd -->|move to the recycle bin| media
-  sn -->|move to the recycle bin| media
+  rd -->|delete files| media
+  sn -->|delete files| media
   mt -->|read and write| db
   backup -->|nightly SQLite copy| nas
 ```
@@ -59,15 +59,15 @@ flowchart LR
 
 ## Rules
 
-The rules are in the database, not in this repository: Maintainerr cannot read them from a file.
+The rules are in the database, not in this repository. The UI can export and import a rule group as YAML, but nothing reads it from here.
 
 | Rule | Selects | Action |
 |---|---|---|
-| Movies | Watched by the owner, not on the Plex watchlist, no label `Залишити` | Collection «Скоро зникне» for 7 days, then delete the files and unmonitor |
-| Seasons | All episodes of the season watched, no label `Залишити` | Collection for 7 days, then delete the season and unmonitor it |
-| Manual | Label `Видалити` | Collection for 1 day, then delete |
+| Leaving Soon, movies | Marked watched, not on the Plex watchlist, no label `Forever` | Collection «Leaving Soon» on the home screen for 7 days, then Radarr unmonitors the movie and deletes its files |
+| Leaving Soon, seasons | Every episode marked watched, no episode still to air, no label `Forever` on the show | Collection «Leaving Soon» for 7 days, then Sonarr unmonitors the season and deletes its files |
+| Leaving Tomorrow | Label `Done` on a movie or a show | Collection «Leaving Tomorrow» for 1 day, then the same delete. For a show, all its seasons go |
 
-Radarr and Sonarr move the deleted files to their recycle bin and empty it after 7 days. The space is free only when the torrent goes too: the torrent cleanup sees that its files have no hardlink in the library any more.
+To keep an item, give it the label `Forever`, put a movie on the watchlist, or mark it unwatched. The delete is final: Radarr and Sonarr have no recycle bin. The space is free only when the torrent goes too: the torrent cleanup sees that its files have no hardlink in the library any more.
 
 ## Trust boundaries
 
@@ -86,6 +86,7 @@ Radarr and Sonarr move the deleted files to their recycle bin and empty it after
 ## Decisions
 
 - **A collection before each delete.** The owner sees in Plex what goes next and keeps it with a label.
+- **Marked watched, not the watch history.** Plex adds no history entry when the owner marks an item watched by hand.
 - **Only items that are not on the watchlist.** Seerr can request a deleted item again while it is still on the watchlist.
-- **The recycle bin as a second safety net.** If a rule selects too much, the files come back with a move.
+- **No recycle bin.** The collection is the only delay, so one place shows what goes next.
 - **Forward-auth in front of the UI.** The UI can delete the library, and it has no login.

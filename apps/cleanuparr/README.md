@@ -38,23 +38,13 @@ flowchart LR
 
 | Part | Role | State |
 |---|---|---|
-| `cleanuparr` | Checks the torrents of Transmission on a schedule, labels the unlinked ones, removes them by the seeding rules. Its UI holds the settings and the rules | `cleanuparr-config`: the SQLite databases and the logs |
+| `cleanuparr` | Checks the torrents in the categories `movies` and `tv` (for Transmission, the last directory of the download path). Gives the label `unlinked` to a torrent whose files have no second hardlink, and removes it with its files when the seeding rule of its tracker is met. Its UI holds the settings and the rules, so the tracker names stay out of this repository | `cleanuparr-config`: the SQLite databases and the logs |
 | `config-backup` | Nightly online copy of the databases to the NAS, the newest 14 stay | NAS |
-
-## Rules
-
-The rules are in the database, not in this repository: the tracker names stay private.
-
-1. Only the categories `movies` and `tv` are checked. For Transmission, the category is the last directory of the download path.
-2. A torrent whose files have no second hardlink gets the Transmission label `unlinked`. Its category does not change.
-3. One seeding rule for each tracker selects the label `unlinked` and the tracker domain. When the torrent has seeded for the hours of that tracker, Transmission removes it with its files.
-4. Min Seeders is 2: a torrent where this client is the last seeder stays until another seeder comes, or until the owner removes it by hand.
-5. A torrent from a tracker without a rule stays.
 
 ## Trust boundaries
 
 - Only `traefik-internal` serves the host. There is no public route.
-- Cleanuparr has its own login. The owner signs in through Authentik (OIDC, public client with PKCE), and only the group `cleanuparr-users` gets in. The local password stays as the way in when Authentik is down.
+- Cleanuparr has its own login in OIDC exclusive mode: only Authentik (public client with PKCE), only the group `cleanuparr-users`, and only the linked account. The password login is off. When Authentik is down: scale `cleanuparr` to 0, set `oidc_exclusive_mode` to 0 in the table `users` of `users.db`, and scale it to 1.
 - The downloads are mounted read-only. Cleanuparr deletes only through the Transmission RPC.
 - The Transmission password is in the database. It is entered in the UI and is not in this repository.
 - Only the policy of Transmission lets `cleanuparr` in. The update check is off in the settings.
@@ -68,6 +58,6 @@ The rules are in the database, not in this repository: the tracker names stay pr
 ## Decisions
 
 - **A label, not a category, for unlinked torrents.** The download path of a torrent stays the same, and the label shows in Transmission which torrents wait for removal.
-- **Seeding rules per tracker.** Each private tracker has its own minimum seeding time.
-- **Min Seeders 2.** The last copy on a private tracker does not go away. Such a torrent is rare and has the label `unlinked`.
-- **Own login with OIDC, no forward-auth.** Cleanuparr has a login of its own, and a second login in front of it adds nothing.
+- **Seeding rules per tracker.** Each private tracker has its own minimum seeding time. A torrent from a tracker without a rule stays.
+- **Min Seeders 2.** The last copy on a private tracker does not go away. Such a torrent is rare, has the label `unlinked`, and the owner removes it by hand.
+- **OIDC exclusive mode, no forward-auth.** Authentik is the only way in, and a second login in front of it adds nothing. The way back without Authentik is the database flag above.

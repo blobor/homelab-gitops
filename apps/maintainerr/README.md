@@ -56,18 +56,9 @@ flowchart LR
 |---|---|---|
 | `maintainerr` | Evaluates the rules, keeps the collections in Plex, tells Radarr or Sonarr to delete when the delay ends. Its UI holds the rules and the connections to the other apps | `maintainerr-config`: the SQLite database, the logs, and the copy of the UI that the image makes at each start |
 | `config-backup` | Nightly online copy of the database to the NAS, the newest 14 stay | NAS |
-
-## Rules
-
-The rules are in the database, not in this repository. The UI can export and import a rule group as YAML, but nothing reads it from here.
-
-| Rule | Selects | Action |
-|---|---|---|
-| Leaving Soon, movies | Marked watched, not on the Plex watchlist, no label `Forever` | Collection «Leaving Soon» on the home screen for 7 days, then Radarr unmonitors the movie and deletes its files |
-| Leaving Soon, seasons | Every episode marked watched, no episode still to air, no label `Forever` on the show | Collection «Leaving Soon» for 7 days, then Sonarr unmonitors the season and deletes its files |
-| Leaving Tomorrow | Label `Done` on a movie or a show | Collection «Leaving Tomorrow» for 1 day, then the same delete. For a show, all its seasons go |
-
-To keep an item, give it the label `Forever`, put a movie on the watchlist, or mark it unwatched. The delete is final: Radarr and Sonarr have no recycle bin. The space is free only when the torrent goes too: the torrent cleanup sees that its files have no hardlink in the library any more.
+| Leaving Soon, movies | Marked watched, not on the Plex watchlist, no label `Forever`. After 7 days Radarr unmonitors the movie and deletes its files | Plex collection on the home screen, rule in `maintainerr-config` |
+| Leaving Soon, seasons | Every episode marked watched, no episode still to air, no label `Forever` on the show. After 7 days Sonarr unmonitors the season and deletes its files | Plex collection, rule in `maintainerr-config` |
+| Leaving Tomorrow | Label `Done` on a movie or a show. After 1 day the same delete; for a show, all its seasons go | Plex collection, rule in `maintainerr-config` |
 
 ## Trust boundaries
 
@@ -85,8 +76,8 @@ To keep an item, give it the label `Forever`, put a movie on the watchlist, or m
 
 ## Decisions
 
-- **A collection before each delete.** The owner sees in Plex what goes next and keeps it with a label.
+- **A collection before each delete.** The owner sees in Plex what goes next, and keeps an item with the label `Forever`, the watchlist, or by marking it unwatched.
 - **Marked watched, not the watch history.** Plex adds no history entry when the owner marks an item watched by hand.
 - **Only items that are not on the watchlist.** Seerr can request a deleted item again while it is still on the watchlist.
-- **No recycle bin.** The collection is the only delay, so one place shows what goes next.
+- **No recycle bin.** The collection is the only delay, so one place shows what goes next. The delete is final.
 - **Forward-auth in front of the UI.** The UI can delete the library, and it has no login.

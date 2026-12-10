@@ -50,111 +50,125 @@ pages:
 
       - size: full
         widgets:
-          - type: monitor
-            title: Services
-            cache: 1m
-            sites:
-              - title: Plex
-                url: https://app.plex.tv/desktop/
-                check-url: https://plex.plex.svc.cluster.local:32400/identity
-                allow-insecure: true
-                icon: si:plex
-              - title: Immich
-                url: https://photos.${DOMAIN_PRIVATE}
-                check-url: http://immich-server.immich.svc.cluster.local:2283/api/server/ping
-                icon: si:immich
-              - title: Home Assistant
-                url: https://ha.${DOMAIN_PUBLIC}
-                check-url: http://home-assistant.tailnet-backends.svc.cluster.local:8123
-                icon: si:homeassistant
-              - title: Transmission
-                url: https://dl.${DOMAIN_PRIVATE}
-                check-url: http://transmission-web.transmission.svc.cluster.local:9091/transmission/web/
-                alt-status-codes: [401]
-                icon: si:transmission
-              - title: Prowlarr
-                url: https://prowlarr.${DOMAIN_PRIVATE}
-                check-url: http://prowlarr.prowlarr.svc.cluster.local:9696/ping
-                icon: di:prowlarr
-              - title: Sonarr
-                url: https://sonarr.${DOMAIN_PRIVATE}
-                check-url: http://sonarr.sonarr.svc.cluster.local:8989/ping
-                icon: di:sonarr
-              - title: Radarr
-                url: https://radarr.${DOMAIN_PRIVATE}
-                check-url: http://radarr.radarr.svc.cluster.local:7878/ping
-                icon: di:radarr
-              - title: Seerr
-                url: https://seerr.${DOMAIN_PRIVATE}
-                check-url: http://seerr.seerr.svc.cluster.local:5055/api/v1/status/appdata
-                icon: di:seerr
-              - title: Maintainerr
-                url: https://maintainerr.${DOMAIN_PRIVATE}
-                check-url: http://maintainerr.maintainerr.svc.cluster.local:6246/api/health/ready
-                icon: di:maintainerr
-              - title: Cleanuparr
-                url: https://cleanuparr.${DOMAIN_PRIVATE}
-                check-url: http://cleanuparr.cleanuparr.svc.cluster.local:11011/health
-                icon: di:cleanuparr.png
-              - title: Syncthing
-                url: https://sync.${DOMAIN_PRIVATE}
-                check-url: http://syncthing-gui.syncthing.svc.cluster.local:8384/rest/noauth/health
-                icon: si:syncthing
-              - title: Ghostfolio
-                url: https://money.${DOMAIN_PRIVATE}
-                check-url: http://ghostfolio.ghostfolio.svc.cluster.local:3333/api/v1/health/liveness
-                icon: si:ghostfolio
-              - title: Paperless
-                url: https://paper.${DOMAIN_PRIVATE}
-                check-url: http://paperless.paperless.svc.cluster.local:8000/accounts/login/
-                icon: si:paperlessngx
-              - title: Nextcloud
-                url: https://drive.${DOMAIN_PRIVATE}
-                check-url: http://nextcloud.nextcloud.svc.cluster.local/status.php
-                icon: si:nextcloud
-              - title: Nextcloud Office
-                url: https://drive.${DOMAIN_PRIVATE}/apps/office/
-                check-url: http://office.office.svc.cluster.local/healthcheck
-                icon: mdi:file-document-edit
-              - title: TeslaMate
-                url: https://tesla.${DOMAIN_PRIVATE}
-                check-url: http://teslamate.teslamate.svc.cluster.local:4000/health_check
-                icon: si:tesla
-              - title: TeslaMate Grafana
-                url: https://tesla-grafana.${DOMAIN_PRIVATE}
-                check-url: http://teslamate-grafana.teslamate.svc.cluster.local:3000/api/health
-                icon: si:grafana
-              - title: Bender
-                url: https://bender.pve.${DOMAIN_PRIVATE}
-                check-url: https://proxmox-bender.tailnet-backends.svc.cluster.local:8006
-                allow-insecure: true
-                icon: si:proxmox
-              - title: Zoidberg
-                url: https://zoidberg.pve.${DOMAIN_PRIVATE}
-                check-url: https://proxmox-zoidberg.tailnet-backends.svc.cluster.local:8006
-                allow-insecure: true
-                icon: si:proxmox
-              - title: UniFi
-                url: https://unifi.${DOMAIN_PRIVATE}
-                check-url: https://unifi-ui.unifi.svc.cluster.local:8443/status
-                allow-insecure: true
-                icon: si:ubiquiti
-              - title: Grafana
-                url: https://grafana.${DOMAIN_PRIVATE}
-                check-url: http://vm-grafana.monitoring.svc.cluster.local/api/health
-                icon: si:grafana
-              - title: ArgoCD
-                url: https://argo.${DOMAIN_PRIVATE}
-                check-url: http://argocd-server.argocd.svc.cluster.local/healthz
-                icon: si:argo
-              - title: Kite
-                url: https://k8s.${DOMAIN_PRIVATE}
-                check-url: http://kite.kite.svc.cluster.local:8080/healthz
-                icon: si:kubernetes
-              - title: Authentik
-                url: https://auth.${DOMAIN_PRIVATE}
-                check-url: http://authentik-server.authentik.svc.cluster.local/-/health/live/
-                icon: si:authentik
+          - type: split-column
+            widgets:
+              - type: monitor
+                title: Media & Files
+                cache: 1m
+                sites:
+                  - title: Plex
+                    url: https://app.plex.tv/desktop/
+                    check-url: https://plex.plex.svc.cluster.local:32400/identity
+                    allow-insecure: true
+                    icon: si:plex
+                  - title: Immich
+                    url: https://photos.${DOMAIN_PRIVATE}
+                    check-url: http://immich-server.immich.svc.cluster.local:2283/api/server/ping
+                    icon: si:immich
+                  - title: Nextcloud
+                    url: https://drive.${DOMAIN_PRIVATE}
+                    check-url: http://nextcloud.nextcloud.svc.cluster.local/status.php
+                    icon: si:nextcloud
+                  - title: Nextcloud Office
+                    url: https://drive.${DOMAIN_PRIVATE}/apps/office/
+                    check-url: http://office.office.svc.cluster.local/healthcheck
+                    icon: mdi:file-document-edit
+                  - title: Paperless
+                    url: https://paper.${DOMAIN_PRIVATE}
+                    check-url: http://paperless.paperless.svc.cluster.local:8000/accounts/login/
+                    icon: si:paperlessngx
+                  - title: Syncthing
+                    url: https://sync.${DOMAIN_PRIVATE}
+                    check-url: http://syncthing-gui.syncthing.svc.cluster.local:8384/rest/noauth/health
+                    icon: si:syncthing
+              - type: monitor
+                title: Home & Money
+                cache: 1m
+                sites:
+                  - title: Home Assistant
+                    url: https://ha.${DOMAIN_PUBLIC}
+                    check-url: http://home-assistant.tailnet-backends.svc.cluster.local:8123
+                    icon: si:homeassistant
+                  - title: Ghostfolio
+                    url: https://money.${DOMAIN_PRIVATE}
+                    check-url: http://ghostfolio.ghostfolio.svc.cluster.local:3333/api/v1/health/liveness
+                    icon: si:ghostfolio
+                  - title: TeslaMate
+                    url: https://tesla.${DOMAIN_PRIVATE}
+                    check-url: http://teslamate.teslamate.svc.cluster.local:4000/health_check
+                    icon: si:tesla
+                  - title: TeslaMate Grafana
+                    url: https://tesla-grafana.${DOMAIN_PRIVATE}
+                    check-url: http://teslamate-grafana.teslamate.svc.cluster.local:3000/api/health
+                    icon: si:grafana
+              - type: monitor
+                title: Arr
+                cache: 1m
+                sites:
+                  - title: Seerr
+                    url: https://seerr.${DOMAIN_PRIVATE}
+                    check-url: http://seerr.seerr.svc.cluster.local:5055/api/v1/status/appdata
+                    icon: di:seerr
+                  - title: Sonarr
+                    url: https://sonarr.${DOMAIN_PRIVATE}
+                    check-url: http://sonarr.sonarr.svc.cluster.local:8989/ping
+                    icon: di:sonarr
+                  - title: Radarr
+                    url: https://radarr.${DOMAIN_PRIVATE}
+                    check-url: http://radarr.radarr.svc.cluster.local:7878/ping
+                    icon: di:radarr
+                  - title: Prowlarr
+                    url: https://prowlarr.${DOMAIN_PRIVATE}
+                    check-url: http://prowlarr.prowlarr.svc.cluster.local:9696/ping
+                    icon: di:prowlarr
+                  - title: Maintainerr
+                    url: https://maintainerr.${DOMAIN_PRIVATE}
+                    check-url: http://maintainerr.maintainerr.svc.cluster.local:6246/api/health/ready
+                    icon: di:maintainerr
+                  - title: Cleanuparr
+                    url: https://cleanuparr.${DOMAIN_PRIVATE}
+                    check-url: http://cleanuparr.cleanuparr.svc.cluster.local:11011/health
+                    icon: di:cleanuparr.png
+                  - title: Transmission
+                    url: https://dl.${DOMAIN_PRIVATE}
+                    check-url: http://transmission-web.transmission.svc.cluster.local:9091/transmission/web/
+                    alt-status-codes: [401]
+                    icon: si:transmission
+              - type: monitor
+                title: Infrastructure
+                cache: 1m
+                sites:
+                  - title: Bender
+                    url: https://bender.pve.${DOMAIN_PRIVATE}
+                    check-url: https://proxmox-bender.tailnet-backends.svc.cluster.local:8006
+                    allow-insecure: true
+                    icon: si:proxmox
+                  - title: Zoidberg
+                    url: https://zoidberg.pve.${DOMAIN_PRIVATE}
+                    check-url: https://proxmox-zoidberg.tailnet-backends.svc.cluster.local:8006
+                    allow-insecure: true
+                    icon: si:proxmox
+                  - title: UniFi
+                    url: https://unifi.${DOMAIN_PRIVATE}
+                    check-url: https://unifi-ui.unifi.svc.cluster.local:8443/status
+                    allow-insecure: true
+                    icon: si:ubiquiti
+                  - title: Grafana
+                    url: https://grafana.${DOMAIN_PRIVATE}
+                    check-url: http://vm-grafana.monitoring.svc.cluster.local/api/health
+                    icon: si:grafana
+                  - title: ArgoCD
+                    url: https://argo.${DOMAIN_PRIVATE}
+                    check-url: http://argocd-server.argocd.svc.cluster.local/healthz
+                    icon: si:argo
+                  - title: Kite
+                    url: https://k8s.${DOMAIN_PRIVATE}
+                    check-url: http://kite.kite.svc.cluster.local:8080/healthz
+                    icon: si:kubernetes
+                  - title: Authentik
+                    url: https://auth.${DOMAIN_PRIVATE}
+                    check-url: http://authentik-server.authentik.svc.cluster.local/-/health/live/
+                    icon: si:authentik
 
           - type: custom-api
             title: NAS · Loki

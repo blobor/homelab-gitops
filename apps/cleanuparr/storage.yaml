@@ -1,0 +1,43 @@
+# The SQLite databases with the settings and the rules.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cleanuparr-config
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: synology-iscsi
+  resources:
+    requests:
+      storage: 1Gi
+---
+# Share "media" on Loki. Only the downloads are mounted, read-only: the hardlink
+# check reads the link count, and Transmission deletes the files itself.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: cleanuparr-media
+spec:
+  capacity:
+    storage: 1Ti
+  accessModes: [ReadWriteMany]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  mountOptions: [nfsvers=4.1, hard, noatime]
+  nfs:
+    server: NAS
+    path: /volume1/media
+  claimRef:
+    namespace: cleanuparr
+    name: media
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: media
+spec:
+  accessModes: [ReadWriteMany]
+  storageClassName: ""
+  volumeName: cleanuparr-media
+  resources:
+    requests:
+      storage: 1Ti

@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cleanuparr
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: cleanuparr}
+  template:
+    metadata:
+      labels: {app: cleanuparr}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: cleanuparr
+          image: ghcr.io/cleanuparr/cleanuparr:2.11.3
+          env:
+            - {name: TZ, value: Europe/Kyiv}
+          ports:
+            - {name: web, containerPort: 11011}
+          # Not /health/ready: it also fails when Transmission is down, and the UI must stay reachable then.
+          readinessProbe:
+            httpGet: {path: /health, port: web}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /health, port: web}
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          resources:
+            requests: {cpu: 50m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          volumeMounts:
+            - {name: config, mountPath: /config}
+            # Same path as in Transmission, so its download directories work as is.
+            - {name: media, mountPath: /data/downloads, subPath: downloads, readOnly: true}
+      volumes:
+        - name: config
+          persistentVolumeClaim: {claimName: cleanuparr-config}
+        - name: media
+          persistentVolumeClaim: {claimName: media, readOnly: true}

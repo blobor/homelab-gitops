@@ -6,6 +6,7 @@ resources:
   - authentik.yaml
   - cert-manager.yaml
   - cilium.yaml
+  - cleanuparr.yaml
   - cloudnative-pg.yaml
   - crowdsec.yaml
   - descheduler.yaml

@@ -1,0 +1,14 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: cleanuparr
+spec:
+  endpointSelector:
+    matchLabels: {app: cleanuparr}
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: traefik
+            app.kubernetes.io/instance: traefik-internal-traefik
+      toPorts:
+        - ports: [{port: "11011", protocol: TCP}]

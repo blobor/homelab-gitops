@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cleanuparr
+spec:
+  selector: {app: cleanuparr}
+  ports:
+    - {name: web, port: 11011, targetPort: web}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cleanuparr
+spec:
+  ingressClassName: traefik-internal
+  tls:
+    - hosts: [cleanuparr]
+  rules:
+    - host: cleanuparr
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: cleanuparr, port: {name: web}}}}

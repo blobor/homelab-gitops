@@ -23,7 +23,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       initContainers:
         - name: tessdata-ukr       # the image has no Ukrainian model, and installing packages needs root
-          image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
           command:
             - sh
             - -c
@@ -47,7 +47,7 @@ spec:
             - {name: data, mountPath: /data}
       containers:
         - name: paperless
-          image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
           env:
             - {name: PAPERLESS_URL, value: "https://paper"}
             - name: PAPERLESS_ALLOWED_HOSTS          # with PAPERLESS_URL set, only its host is allowed; this adds the in-cluster name

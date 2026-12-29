@@ -2,7 +2,7 @@ apiVersion: v1
 data:
     GHOSTFOLIO_ACCESS_TOKEN: ENC[AES256_GCM,data:qReKXBvzo5oKQRGgSLWx7w320Aw9vzC9Qr4rUt+dEZXaYO/ayHnDOfTgGpC4u2m5twJs89xxfqC/aJcJwb9AmRCE9yxZEe3dBhJHE8PIjW1J52V8W5Kf3UJ4RrOz0tU4nWRaiPQlwfWT6Zy+16MSEdwdUmcBww25zHIUc9TDWgm9qn+Q3SCyNZSKULGfiw7BscuEqKXOmYAEVOCBk0CxzQqEP91YPXma2bjG2g==,iv:hUiO3x6bh7F9IEvV8pJVZQtZ2ebC6bsUDnMtjQhW1pM=,tag:70pXuMQAfrrUhh4wjqKkeA==,type:str]
     GHOSTFOLIO_ACCOUNT_ID: ENC[AES256_GCM,data:6gUtKa5Kkl/H6gQV6RG1CKX2X1NGD+JQGc5+LFFJ17f9eK7zliSn+9e1+zsUFZ/2Wpgotw==,iv:lpibQq9FbmcR1/9uvulv+j4jivqH1qUB+GPmFshkQ48=,tag:i4mIBTvtD8GwoIKJIEZeiQ==,type:str]
-    INZHUR_REFRESH_TOKEN: ENC[AES256_GCM,data:ZoA0CEjIaEYpplhFvNjdk62YMYRDqO/rEuW8866muqSsgMtdOkAIr9PbCQ==,iv:WHjDUV8+CKCZ7QRjrRUOsGPTgX2Lu14INZZrcLtYBd4=,tag:ayurjozYs2q9jyDCHHI7Rw==,type:str]
+    INZHUR_REFRESH_TOKEN: ENC[AES256_GCM,data:9UjyzpMJDRJJWrZVGH5Fhw6MyAY+cVnCbcjSQX+C1tRKbi6RT93GoizLlQ4LBxtADg7cvLCQpMLfNZeO,iv:uZcTbmZXDa03LUpLM1zQSxI1nTpMjlkyw/7ytnzVwiE=,tag:ySuGGHWkm14WjAyAfTgumw==,type:str]
 kind: Secret
 metadata:
     name: inzhur-sync
@@ -19,6 +19,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1q53shld6cugy5y4c7d4n2ltlc03zpz9shuuqr5tqgzkr8v40ta4qnaj44q
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-29T19:59:44Z"
-    mac: ENC[AES256_GCM,data:OUBSfZXktDQYEdvQs3VyqizQ2x5vu3OHcPy7mXkVSVcnjSCDTn8L1HJZvCUBTFp86ue1XGvbs56IITSYyTwAgBPyJjim+jG4Y3EXi9+Q1FtVupUzTzHUWCCvo7HvAsPxWizQ0pF9sznwVGlVFRKOOwIPTonHQJrL3CtZYT5c/Qc=,iv:GUVjOXBiY1tIRBi/SRo381ucQ4TspgPayVAV7j7kwIo=,tag:Gw9QpNpqUGkwTc2I/Dc5qw==,type:str]
+    lastmodified: "2026-12-29T20:06:56Z"
+    mac: ENC[AES256_GCM,data:15v4cSb1/QZNJey1RezYfaph1GsbZCCxtoqWLmXBtCqBUdSc2CjNkwXPNGxoVw8Z7MAXfetxHO0o2iWB4SnKUJ5cW+w3qtO3IGRs/uVdrjjfUoDi5PXTybZ/yQz5JW2vomkYps9mVqi4LsmUxMUoefqivYYGn6XGQ5CMk6cO59U=,iv:RnmTkNeW+h98Snpkz0EVrzb7jfV/3BhjEo2xhQEla0Q=,tag:DphiqYAP6u4mKvpyo/P1fQ==,type:str]
     version: 3.13.3

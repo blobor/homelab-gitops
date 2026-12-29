@@ -49,6 +49,6 @@ spec:
             - {name: media, mountPath: /mnt/music, subPath: music, readOnly: true}
             - {name: media, mountPath: /mnt/music_video, subPath: music_video, readOnly: true}
       volumes:
-        - {name: config, persistentVolumeClaim: {claimName: plex-config}}
+        - {name: config, persistentVolumeClaim: {claimName: plex-data}}
         - {name: transcode, emptyDir: {sizeLimit: 30Gi}}
         - {name: media, persistentVolumeClaim: {claimName: media, readOnly: true}}

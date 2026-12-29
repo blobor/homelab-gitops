@@ -2,7 +2,7 @@
 images:
   plugin:
     # renovate: datasource=docker depName=synology/synology-csi
-    tag: v1.3.1
+    tag: v1.4.1
 clientInfoSecret:
   create: false
   name: client-info-secret          # from manifests/client-info.sops.yaml (KSOPS)

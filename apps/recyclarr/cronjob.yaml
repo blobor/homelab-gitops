@@ -25,7 +25,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
           containers:
             - name: recyclarr
-              image: ghcr.io/recyclarr/recyclarr:9.0.0
+              image: ghcr.io/recyclarr/recyclarr:9.3.0
               args: [recyclarr, sync]
               env:
                 - {name: RECYCLARR_SERVER_URL, value: ""}

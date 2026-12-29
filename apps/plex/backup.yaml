@@ -100,6 +100,6 @@ spec:
                 - {name: backup, mountPath: /backup}
           volumes:
             # Not read-only: Plex SQLite writes to the -shm file of the live database.
-            - {name: config, persistentVolumeClaim: {claimName: plex-config}}
+            - {name: config, persistentVolumeClaim: {claimName: plex-data}}
             - {name: work, emptyDir: {}}
             - {name: backup, persistentVolumeClaim: {claimName: k8s-backups}}

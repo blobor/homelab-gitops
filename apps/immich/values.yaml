@@ -11,7 +11,7 @@ controllers:
       main:
         image:
           # renovate: datasource=docker depName=ghcr.io/immich-app/immich-server
-          tag: v3.4.2
+          tag: v3.4.3
         env:
           TZ: Europe/Kyiv
 
@@ -86,7 +86,7 @@ machine-learning:
         main:
           image:
             # renovate: datasource=docker depName=ghcr.io/immich-app/immich-machine-learning
-            tag: v3.4.1-openvino
+            tag: v3.4.3-openvino
           probes:
             liveness:
               spec:

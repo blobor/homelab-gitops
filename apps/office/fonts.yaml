@@ -50,7 +50,7 @@ spec:
             seccompProfile: {type: RuntimeDefault}
           containers:
             - name: fonts
-              image: ghcr.io/nextcloud-releases/office-documentserver:v9.3.8   # for its list of the packages with checksums, and cabextract
+              image: ghcr.io/nextcloud-releases/office-documentserver:v9.3.10   # for its list of the packages with checksums, and cabextract
               command:
                 - sh
                 - -c

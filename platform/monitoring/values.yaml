@@ -9,7 +9,7 @@ victoria-metrics-operator:
     enabled: false
 
 # Two VMSingle (a, b) on local storage, one per worker: manifests/vmsingle.yaml.
-# vmagent writes to both; Grafana and vmalert read through the Service vmsingle (either pod).
+# Keep reads and writes on a while lenny is under repair.
 vmsingle:
   enabled: false
 
@@ -21,14 +21,19 @@ external:
       url: http://vmsingle-a.monitoring.svc:8428/api/v1/write
 
 vmagent:
-  additionalRemoteWrites:
-    - url: http://vmsingle-b.monitoring.svc:8428/api/v1/write
   spec:
     externalLabels:
       cluster: springfield
 
 vmalert:
-  remoteWriteVMAgent: true   # recording rules reach both VMSingle
+  remoteWriteVMAgent: true
+
+kubelet:
+  vmScrape:
+    spec:
+      selector:
+        matchExpressions:
+          - {key: kubernetes.io/hostname, operator: NotIn, values: [lenny]}
 
 # These default to vmsingle.enabled.
 defaultRules:

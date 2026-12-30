@@ -1,4 +1,4 @@
-# Two independent copies, one per worker (local volumes). vmagent writes to both.
+# Two independent copies, one per worker (local volumes).
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMSingle
 metadata:
@@ -25,6 +25,7 @@ kind: VMSingle
 metadata:
   name: b
 spec:
+  disableSelfServiceScrape: true
   retentionPeriod: 30d
   extraArgs:
     vmalert.proxyURL: http://vmalert-vm.monitoring.svc.cluster.local.:8080   # Grafana alerting view
@@ -41,7 +42,7 @@ spec:
             matchLabels:
               app.kubernetes.io/name: vmsingle
 ---
-# Read path for Grafana and vmalert: any VMSingle that is up.
+# Read path for Grafana and vmalert: avoid stale data when lenny returns.
 apiVersion: v1
 kind: Service
 metadata:
@@ -49,6 +50,7 @@ metadata:
 spec:
   selector:
     app.kubernetes.io/name: vmsingle
+    app.kubernetes.io/instance: a
   ports:
     - name: http
       port: 8428

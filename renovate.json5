@@ -95,15 +95,10 @@
 
     // Holds and limits
     {
-      // tracked through the image below; the tag is useless without a published image
       matchPackageNames: ["https://github.com/SynologyOpenSource/synology-csi.git"],
-      enabled: false,
-    },
-    {
-      matchPackageNames: ["synology/synology-csi"],
       dependencyDashboardApproval: true,
       prBodyNotes: [
-        "Also bump `targetRevision` in `clusters/springfield/synology-csi.yaml`. Fix the node plugin `/host` mount propagation first. Reboot the worker after the node plugin restarts.",
+        "Verify that the Docker image exists for this tag. Fix the node plugin `/host` mount propagation first. Reboot the worker after the node plugin restarts.",
       ],
     },
     {

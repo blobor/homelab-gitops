@@ -52,7 +52,7 @@ alertmanager:
   spec:
     extraArgs:
       cluster.reconnect-timeout: 5m
-    replicaCount: 2            # gossip: silences and nflog are shared
+    replicaCount: 1
     affinity:
       podAntiAffinity:
         requiredDuringSchedulingIgnoredDuringExecution:

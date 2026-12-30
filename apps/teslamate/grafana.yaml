@@ -20,7 +20,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: grafana
-          image: teslamate/grafana:4.5.0
+          image: teslamate/grafana:4.6.0
           env:
             - {name: DATABASE_HOST, value: teslamate-db-rw}
             - {name: DATABASE_NAME, value: teslamate}

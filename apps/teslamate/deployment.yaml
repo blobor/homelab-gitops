@@ -20,7 +20,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: teslamate
-          image: teslamate/teslamate:4.5.0
+          image: teslamate/teslamate:4.6.0
           env:
             - {name: TZ, value: Europe/Kyiv}
             - {name: VIRTUAL_HOST, value: tesla}

@@ -32,7 +32,7 @@ extraArgs:
   bind-address: 0.0.0.0
 ---
 # etcd metrics on :2381 (plain HTTP).
-cluster:
-  etcd:
-    extraArgs:
-      listen-metrics-urls: http://0.0.0.0:2381
+apiVersion: v1alpha1
+kind: EtcdMemberConfig
+extraArgs:
+  listen-metrics-urls: http://0.0.0.0:2381

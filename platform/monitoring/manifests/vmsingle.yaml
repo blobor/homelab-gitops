@@ -25,6 +25,7 @@ kind: VMSingle
 metadata:
   name: b
 spec:
+  replicaCount: 0
   disableSelfServiceScrape: true
   retentionPeriod: 30d
   extraArgs:

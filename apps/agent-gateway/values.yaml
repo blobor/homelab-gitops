@@ -31,5 +31,7 @@ config:
           policies:
             apiKey:
               mode: strict
-              keys: []
+              keys:
+                - keyHash: sha256:8ef663f77273113b1662b052801dd831a696c56caf8309fdb84194b24c48d6ee
+                  metadata: {agent: otto}
           routes: []

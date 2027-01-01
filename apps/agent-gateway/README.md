@@ -20,4 +20,4 @@ flowchart LR
 
 ## Trust boundaries
 
-Cilium accepts incoming connections only from the dedicated Tailscale proxy and permits outgoing traffic only to cluster DNS. The listener requires a valid API key and has no registered keys. The deployment mounts no backend credentials.
+Cilium accepts incoming connections only from the dedicated Tailscale proxy and permits outgoing traffic only to cluster DNS. The listener requires a valid API key. Each key is stored as a SHA-256 hash and identifies an individual agent. The deployment mounts no backend credentials.

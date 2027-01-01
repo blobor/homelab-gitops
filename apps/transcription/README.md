@@ -23,7 +23,7 @@ flowchart LR
     end
     init -->|HTTPS| hf
     ingress -->|HTTP with API key| ovms
-    gateway -.->|HTTP with API key| ovms
+    gateway -->|HTTP with API key| ovms
 ```
 
 ## Components
@@ -35,7 +35,7 @@ flowchart LR
 
 ## Trust boundaries
 
-Cilium permits incoming pod traffic from internal Traefik and Agent Gateway. The gateway has network access only. The internal `transcribe` ingress exposes the audio and model endpoints. OVMS reads its API key from a SOPS-managed Secret.
+Cilium permits incoming pod traffic from internal Traefik and Agent Gateway. The internal `transcribe` ingress exposes the audio and model endpoints. OVMS reads its API key from a SOPS-managed Secret. [Agent Gateway](../agent-gateway/README.md) uses a separate copy of that key and maps client aliases to full model IDs.
 
 ## Upgrades
 

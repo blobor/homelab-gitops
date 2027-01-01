@@ -22,16 +22,70 @@ gateway:
     ports:
       - {name: http, port: 80, targetPort: 4000, protocol: TCP}
 
+extraVolumes:
+  - name: ovms
+    secret:
+      secretName: ovms-api-key
+extraVolumeMounts:
+  - {name: ovms, mountPath: /secrets/ovms, readOnly: true}
+
 config:
-  binds:
-    - port: 4000
-      listeners:
-        - name: agents
-          protocol: HTTP
-          policies:
-            apiKey:
-              mode: strict
-              keys:
-                - keyHash: sha256:8ef663f77273113b1662b052801dd831a696c56caf8309fdb84194b24c48d6ee
-                  metadata: {agent: otto}
-          routes: []
+  gateways:
+    agents:
+      port: 4000
+      apiKey:
+        mode: strict
+        keys:
+          - keyHash: sha256:8ef663f77273113b1662b052801dd831a696c56caf8309fdb84194b24c48d6ee
+            metadata: {agent: otto}
+            allowedModels:
+              - whisper-large-v3
+              - whisper-large-v3-turbo
+  llm:
+    gateways: [agents]
+    policies:
+      authorization:
+        rules:
+          - require: request.method != "POST" || int(request.headers["content-length"]) <= 26214400
+      transformations:
+        request:
+          remove: [x-http-method-override, x-method-override, x-http-method]
+      localRateLimit:
+        - {maxTokens: 10, tokensPerFill: 10, fillInterval: 60s}
+      timeout:
+        requestTimeout: 300s
+    providers:
+      - name: ovms
+        provider:
+          custom:
+            formats:
+              - type: transcription
+              - type: audioTranslation
+        params:
+          baseUrl: http://ovms.transcription.svc.cluster.local:8000/v1
+          apiKey: {file: /secrets/ovms/api-key}
+      - name: ovms-turbo
+        provider:
+          custom:
+            formats:
+              - type: transcription
+        params:
+          baseUrl: http://ovms.transcription.svc.cluster.local:8000/v1
+          apiKey: {file: /secrets/ovms/api-key}
+    models:
+      - name: whisper-large-v3
+        provider: {reference: ovms}
+        params: {model: OpenVINO/whisper-large-v3-int8-ov}
+        authorization:
+          rules:
+            - require: >-
+                (request.method == "POST" && request.path in ["/v1/audio/transcriptions", "/v1/audio/translations"]) ||
+                (request.method == "GET" && request.path == "/v1/models")
+      - name: whisper-large-v3-turbo
+        provider: {reference: ovms-turbo}
+        params: {model: OpenVINO/whisper-large-v3-turbo-int8-ov}
+        authorization:
+          rules:
+            - require: >-
+                (request.method == "POST" && request.path == "/v1/audio/transcriptions") ||
+                (request.method == "GET" && request.path == "/v1/models")

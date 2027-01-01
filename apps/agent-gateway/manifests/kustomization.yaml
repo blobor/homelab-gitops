@@ -3,5 +3,3 @@ kind: Kustomization
 namespace: agent-gateway
 resources:
   - networkpolicy.yaml
-generators:
-  - secret-generator.yaml

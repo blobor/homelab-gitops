@@ -1,5 +1,3 @@
-# The gateway holds backend credentials, so it talks only to what the routes need:
-# in from its Tailscale proxy, out to DNS and the allowed backends. Add a backend here with each new route.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -24,17 +22,3 @@ spec:
             k8s-app: kube-dns
       toPorts:
         - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
-          # All names stay permitted. The rule sends DNS through the Cilium proxy, which toFQDNs below needs.
-          rules:
-            dns:
-              - matchPattern: "*"
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: transcription
-            app: ovms
-      toPorts:
-        - ports: [{port: "8000", protocol: TCP}]
-    - toFQDNs:
-        - matchName: api.fastmail.com
-      toPorts:
-        - ports: [{port: "443", protocol: TCP}]

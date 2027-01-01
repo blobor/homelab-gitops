@@ -1,0 +1,16 @@
+{
+  "model_config_list": [
+    {
+      "config": {
+        "name": "OpenVINO/whisper-large-v3-int8-ov",
+        "base_path": "/models/OpenVINO/whisper-large-v3-int8-ov"
+      }
+    },
+    {
+      "config": {
+        "name": "OpenVINO/whisper-large-v3-turbo-int8-ov",
+        "base_path": "/models/OpenVINO/whisper-large-v3-turbo-int8-ov"
+      }
+    }
+  ]
+}

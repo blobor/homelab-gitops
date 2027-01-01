@@ -1,7 +1,4 @@
-# The only path from AI agents to cluster services. Default deny: a request passes only when
-# a route matches, the API key is valid and the route's CEL rules allow that agent, method and path.
 # Agents reach it through the tailnet (grant tag:agent → tag:springfield-agent-proxy:80), never through Traefik.
-# Backend credentials stay here (manifests/backends.sops.yaml); the agent token is removed before the backend.
 fullnameOverride: agent-gateway
 
 podSecurityContext:
@@ -26,81 +23,69 @@ gateway:
       - {name: http, port: 80, targetPort: 4000, protocol: TCP}
 
 extraVolumes:
-  - name: backends
+  - name: ovms
     secret:
-      secretName: agent-gateway-backends
+      secretName: ovms-api-key
 extraVolumeMounts:
-  - {name: backends, mountPath: /secrets, readOnly: true}
-
-# MCP session IDs are encrypted with the entry `key` of this Secret. Without it the IDs are plain text.
-session:
-  secretName: agent-gateway-backends
+  - {name: ovms, mountPath: /secrets/ovms, readOnly: true}
 
 config:
-  frontendPolicies:
-    accessLog:
-      add:
-        agent: apiKey.agent
-  binds:
-    - port: 4000
-      listeners:
-        - name: agents
-          protocol: HTTP
-          policies:
-            # One key per agent. Only the SHA-256 is here; the token itself lives on the agent.
-            apiKey:
-              mode: strict
-              keys:
-                - keyHash: sha256:1cea4507876e9d27363d53b834e3db2628f8b5f0a22f144d25ad95973ac7aea8
-                  metadata: {agent: hermes}
-          routes:
-            # Each service gets its own path prefix, removed before the backend.
-            - name: whisper
-              matches:
-                - path: {pathPrefix: /whisper/}
-              policies:
-                authorization:
-                  rules:
-                    - require: apiKey.agent == "hermes"
-                    - require: >-
-                        (request.method == "POST" && request.path == "/whisper/v1/audio/transcriptions") ||
-                        (request.method == "GET" && request.path in ["/whisper/v1/models", "/whisper/v2/health/ready"])
-                    # 25 MB, the OpenAI upload limit that Hermes splits long audio to. No Content-Length → denied.
-                    - require: request.method != "POST" || int(request.headers["content-length"]) <= 26214400
-                urlRewrite:
-                  path: {prefix: /}
-                requestHeaderModifier:
-                  remove: [x-http-method-override, x-method-override, x-http-method]
-                localRateLimit:
-                  - {maxTokens: 10, tokensPerFill: 10, fillInterval: 60s}
-                timeout:
-                  requestTimeout: 300s
-                backendAuth:
-                  key:
-                    value: {file: /secrets/ovms-api-key}
-                    location: {header: {name: authorization, prefix: "Bearer "}}
-              backends:
-                - host: ovms.transcription.svc.cluster.local:8000
-            # Fastmail MCP: read the calendars and create events. A Fastmail MCP token always includes mail (no narrower
-            # scope exists), so this allowlist is the only wall before the mail. A tool, prompt or resource that is not
-            # named here does not exist for the agent. No update, delete or RSVP of events.
-            - name: fastmail
-              matches:
-                - path: {pathPrefix: /mcp/fastmail}
-              policies:
-                authorization:
-                  rules:
-                    - require: apiKey.agent == "hermes"
-                mcpAuthorization:
-                  rules:
-                    - 'mcp.tool.name in ["list_calendars", "search_events", "create_event"]'
-              backends:
-                - mcp:
-                    targets:
-                      - name: fastmail
-                        mcp:
-                          host: https://api.fastmail.com/mcp
-                        policies:
-                          backendAuth:
-                            key:
-                              value: {file: /secrets/fastmail-mcp-token}
+  gateways:
+    agents:
+      port: 4000
+      apiKey:
+        mode: strict
+        keys:
+          - keyHash: sha256:8ef663f77273113b1662b052801dd831a696c56caf8309fdb84194b24c48d6ee
+            metadata: {agent: otto}
+            allowedModels:
+              - whisper-large-v3
+              - whisper-large-v3-turbo
+  llm:
+    gateways: [agents]
+    policies:
+      authorization:
+        rules:
+          - require: request.method != "POST" || int(request.headers["content-length"]) <= 26214400
+      transformations:
+        request:
+          remove: [x-http-method-override, x-method-override, x-http-method]
+      localRateLimit:
+        - {maxTokens: 10, tokensPerFill: 10, fillInterval: 60s}
+      timeout:
+        requestTimeout: 300s
+    providers:
+      - name: ovms
+        provider:
+          custom:
+            formats:
+              - type: transcription
+              - type: audioTranslation
+        params:
+          baseUrl: http://ovms.transcription.svc.cluster.local:8000/v1
+          apiKey: {file: /secrets/ovms/api-key}
+      - name: ovms-turbo
+        provider:
+          custom:
+            formats:
+              - type: transcription
+        params:
+          baseUrl: http://ovms.transcription.svc.cluster.local:8000/v1
+          apiKey: {file: /secrets/ovms/api-key}
+    models:
+      - name: whisper-large-v3
+        provider: {reference: ovms}
+        params: {model: OpenVINO/whisper-large-v3-int8-ov}
+        authorization:
+          rules:
+            - require: >-
+                (request.method == "POST" && request.path in ["/v1/audio/transcriptions", "/v1/audio/translations"]) ||
+                (request.method == "GET" && request.path == "/v1/models")
+      - name: whisper-large-v3-turbo
+        provider: {reference: ovms-turbo}
+        params: {model: OpenVINO/whisper-large-v3-turbo-int8-ov}
+        authorization:
+          rules:
+            - require: >-
+                (request.method == "POST" && request.path == "/v1/audio/transcriptions") ||
+                (request.method == "GET" && request.path == "/v1/models")

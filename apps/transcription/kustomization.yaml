@@ -6,6 +6,10 @@ resources:
   - deployment.yaml
   - service.yaml
   - networkpolicy.yaml
+configMapGenerator:
+  - name: ovms-config
+    files:
+      - config.json
 generators:
   - secret-generator.yaml
 components:
